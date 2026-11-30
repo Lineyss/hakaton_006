@@ -1,0 +1,4438 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HYPERPOCKET — Смартфоны с характером | Твой карманный космос</title>
+  <meta name="description" content="Яркая витрина смартфонов HYPERPOCKET: Apple iPhone 18 Pro 1Tb, Samsung Galaxy S26 Ultra 12/256Gb, TECNO Camon 50 12/256Gb, Google Pixel 11 Pro XL, Xiaomi 17 Ultra, OnePlus 15, Motorola Razr Ultra (2026) и Google Pixel 10a." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #090912;
+      --bg-card: #121223;
+      --bg-elevated: #191930;
+      --text-main: #f6f7ff;
+      --text-muted: #a6aac9;
+      --border-subtle: rgba(255, 255, 255, 0.11);
+
+      --lime: #c8ff00;
+      --pink: #ff2e7e;
+      --cyan: #00f5d4;
+      --violet: #8b5cf6;
+      --orange: #ff6b00;
+      --burgundy: #8f163b;
+      --burgundy-bright: #d6285f;
+      --gold: #ffd166;
+
+      --radius-xl: 32px;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --shadow-glow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      --font-display: 'Unbounded', system-ui, -apple-system, sans-serif;
+      --font-body: 'Manrope', system-ui, -apple-system, sans-serif;
+      --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      line-height: 1.55;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select {
+      font-family: inherit;
+    }
+
+    .container {
+      width: min(1280px, 100% - 32px);
+      margin-inline: auto;
+    }
+
+    .ambient-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(139, 92, 246, 0.16), transparent 42%),
+        radial-gradient(circle at 86% 24%, rgba(255, 46, 126, 0.14), transparent 38%),
+        radial-gradient(circle at 50% 85%, rgba(0, 245, 212, 0.1), transparent 45%);
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.38;
+      animation: floatOrb 16s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 380px;
+      height: 380px;
+      background: var(--violet);
+      top: -80px;
+      left: -80px;
+    }
+
+    .orb-2 {
+      width: 320px;
+      height: 320px;
+      background: var(--pink);
+      top: 32%;
+      right: -100px;
+      animation-delay: -5s;
+    }
+
+    .orb-3 {
+      width: 360px;
+      height: 360px;
+      background: var(--cyan);
+      bottom: -100px;
+      left: 30%;
+      animation-delay: -9s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(35px, -30px) scale(1.12); }
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(9, 9, 18, 0.78);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 74px;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.08rem;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    .logo-bolt {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--lime), var(--cyan));
+      color: #090912;
+      font-size: 1.05rem;
+      transform: rotate(-6deg);
+    }
+
+    .logo-text span {
+      color: var(--lime);
+    }
+
+    .logo-tag {
+      font-size: 0.65rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 46, 126, 0.22);
+      border: 1px solid rgba(255, 46, 126, 0.55);
+      color: #ff99c2;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .main-nav a {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: color var(--transition);
+      white-space: nowrap;
+    }
+
+    .main-nav a:hover {
+      color: var(--lime);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: transform var(--transition), background var(--transition), border-color var(--transition);
+    }
+
+    .icon-btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(200, 255, 0, 0.45);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .icon-btn--cart {
+      background: linear-gradient(135deg, rgba(200, 255, 0, 0.18), rgba(0, 245, 212, 0.14));
+      border-color: rgba(200, 255, 0, 0.45);
+    }
+
+    .badge-count {
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--pink);
+      color: #fff;
+      display: inline-grid;
+      place-items: center;
+      font-size: 0.75rem;
+      font-weight: 800;
+      transition: transform 0.25s ease;
+    }
+
+    .badge-count.is-bump {
+      transform: scale(1.35);
+    }
+
+    .burger-btn {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.06);
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .burger-btn span {
+      width: 20px;
+      height: 2px;
+      background: var(--text-main);
+      border-radius: 2px;
+      transition: transform var(--transition), opacity var(--transition);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 16px;
+      padding: 12px 20px;
+      font-weight: 800;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.24s ease, filter 0.2s ease, background 0.24s ease;
+      text-align: center;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn--xl {
+      padding: 16px 26px;
+      font-size: 1rem;
+      border-radius: 18px;
+    }
+
+    .btn--lg {
+      padding: 14px 24px;
+    }
+
+    .btn--sm {
+      padding: 9px 14px;
+      font-size: 0.84rem;
+      border-radius: 12px;
+    }
+
+    .btn--block {
+      width: 100%;
+    }
+
+    .btn--primary {
+      background: linear-gradient(135deg, var(--lime), #9eff00 55%, var(--cyan));
+      color: #090912;
+      box-shadow: 0 12px 30px rgba(200, 255, 0, 0.25);
+    }
+
+    .btn--primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 38px rgba(200, 255, 0, 0.38);
+    }
+
+    .btn--burgundy {
+      background: linear-gradient(135deg, #c9184a, #7d0f31);
+      color: #fff;
+      box-shadow: 0 14px 34px rgba(201, 24, 74, 0.42);
+    }
+
+    .btn--burgundy:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.1);
+    }
+
+    .btn--ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .btn--ghost:hover {
+      background: rgba(255, 255, 255, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .btn--outline-light {
+      background: transparent;
+      color: var(--text-main);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .btn--outline-light:hover {
+      border-color: var(--lime);
+      color: var(--lime);
+    }
+
+    .hero-section {
+      padding-top: 42px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      align-items: center;
+      gap: 36px;
+      padding-bottom: 44px;
+    }
+
+    .sticker-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .sticker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .sticker--lime {
+      background: var(--lime);
+      color: #090912;
+      transform: rotate(-1.5deg);
+    }
+
+    .sticker--pink {
+      background: rgba(255, 46, 126, 0.18);
+      color: #ff85b5;
+      border: 1px solid rgba(255, 46, 126, 0.55);
+      transform: rotate(1.2deg);
+    }
+
+    .sticker--cyan {
+      background: rgba(0, 245, 212, 0.16);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 245, 212, 0.45);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.15rem, 4.7vw, 4.1rem);
+      line-height: 1.04;
+      margin: 0 0 18px;
+      letter-spacing: -0.03em;
+    }
+
+    .text-gradient {
+      background: linear-gradient(95deg, var(--lime), var(--cyan) 50%, var(--pink));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.02rem, 1.45vw, 1.2rem);
+      color: var(--text-muted);
+      max-width: 580px;
+      margin: 0 0 28px;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .hero-micro-messages {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .micro-pill {
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px dashed rgba(255, 255, 255, 0.18);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #dce0ff;
+    }
+
+    .hero-visual {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .hero-stage {
+      position: relative;
+      width: min(440px, 100%);
+      aspect-ratio: 1 / 1;
+      border-radius: 40px;
+      background: radial-gradient(circle at 50% 42%, rgba(139, 92, 246, 0.28), rgba(18, 18, 35, 0.92) 70%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: grid;
+      place-items: center;
+      padding: 28px;
+      box-shadow: var(--shadow-glow);
+      overflow: hidden;
+    }
+
+    .stage-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px dashed rgba(200, 255, 0, 0.25);
+      pointer-events: none;
+    }
+
+    .stage-ring--outer {
+      width: 86%;
+      height: 86%;
+      animation: spinSlow 28s linear infinite;
+    }
+
+    .stage-ring--inner {
+      width: 62%;
+      height: 62%;
+      border-color: rgba(0, 245, 212, 0.28);
+      animation: spinSlow 18s linear infinite reverse;
+    }
+
+    @keyframes spinSlow {
+      to { transform: rotate(360deg); }
+    }
+
+    .floating-badge {
+      position: absolute;
+      z-index: 3;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: rgba(15, 15, 30, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      animation: bobbing 4s ease-in-out infinite;
+    }
+
+    .floating-badge span {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      color: var(--lime);
+    }
+
+    .floating-badge small {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .floating-badge--top {
+      top: 18px;
+      left: 18px;
+    }
+
+    .floating-badge--bottom {
+      bottom: 18px;
+      right: 18px;
+      animation-delay: -2s;
+    }
+
+    @keyframes bobbing {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .hero-phone-showcase {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      width: 100%;
+      animation: fadeUp 0.45s ease;
+    }
+
+    .hero-phone-visual-wrap {
+      width: 220px;
+      height: 245px;
+      display: grid;
+      place-items: center;
+      transition: transform 0.35s ease;
+    }
+
+    .hero-stage:hover .hero-phone-visual-wrap {
+      transform: scale(1.06) rotate(-2deg);
+    }
+
+    .hero-phone-caption {
+      background: rgba(9, 9, 18, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 8px 14px;
+      border-radius: 14px;
+    }
+
+    .hero-phone-caption strong {
+      display: block;
+      font-size: 0.92rem;
+    }
+
+    .hero-phone-caption span {
+      font-size: 0.8rem;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .hero-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .hero-dot-btn {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .hero-dot-btn.is-active,
+    .hero-dot-btn:hover {
+      background: var(--lime);
+      color: #090912;
+      border-color: var(--lime);
+    }
+
+    .marquee-strip {
+      overflow: hidden;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      background: linear-gradient(90deg, rgba(200, 255, 0, 0.12), rgba(255, 46, 126, 0.12), rgba(0, 245, 212, 0.12));
+      padding: 13px 0;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 28px;
+      width: max-content;
+      font-family: var(--font-display);
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text-main);
+      animation: marqueeMove 28s linear infinite;
+    }
+
+    @keyframes marqueeMove {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    section {
+      padding: 72px 0;
+    }
+
+    .hero-section {
+      padding-bottom: 0;
+    }
+
+    .section-head {
+      margin-bottom: 34px;
+    }
+
+    .section-head--row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 18px;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 3.1vw, 2.55rem);
+      line-height: 1.15;
+      margin: 0 0 10px;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      max-width: 660px;
+      margin: 0;
+    }
+
+    .spotlight-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      padding: clamp(24px, 4vw, 48px);
+      border-radius: var(--radius-xl);
+      background:
+        radial-gradient(circle at 85% 25%, rgba(214, 40, 95, 0.35), transparent 52%),
+        linear-gradient(135deg, #270713 0%, #140812 55%, #161026 100%);
+      border: 1px solid rgba(255, 117, 159, 0.35);
+      box-shadow: 0 28px 70px rgba(143, 22, 59, 0.28);
+      overflow: hidden;
+    }
+
+    .promo-ribbon {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin-bottom: 16px;
+    }
+
+    .promo-ribbon--royal {
+      background: linear-gradient(90deg, #ffd166, #ff8fa3);
+      color: #1e0610;
+    }
+
+    .spotlight-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3vw, 2.7rem);
+      margin: 0 0 12px;
+    }
+
+    .spotlight-title span {
+      color: #ff85a9;
+    }
+
+    .spotlight-color-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 133, 169, 0.3);
+      margin: 0 0 16px;
+      font-size: 0.9rem;
+    }
+
+    .color-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: inline-block;
+      border: 2px solid rgba(255, 255, 255, 0.7);
+    }
+
+    .color-dot--burgundy {
+      background: linear-gradient(135deg, #8b1538, #4d091e);
+    }
+
+    .spotlight-desc {
+      color: #ead7df;
+      margin: 0 0 20px;
+      max-width: 580px;
+    }
+
+    .spotlight-specs {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 20px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .spotlight-specs li {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .spotlight-specs span {
+      font-size: 0.74rem;
+      color: #d7b2c1;
+    }
+
+    .spotlight-specs strong {
+      font-size: 0.94rem;
+    }
+
+    .spotlight-gift {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(255, 209, 102, 0.11);
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      margin-bottom: 24px;
+    }
+
+    .gift-icon {
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+
+    .spotlight-gift p {
+      margin: 2px 0 0;
+      font-size: 0.88rem;
+      color: #f4dfbe;
+    }
+
+    .spotlight-buy-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .old-price {
+      text-decoration: line-through;
+      color: #b794a3;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .new-price-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .new-price {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.5vw, 2.05rem);
+      color: #fff;
+    }
+
+    .discount-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--lime);
+      color: #090912;
+      font-size: 0.78rem;
+      font-weight: 900;
+    }
+
+    .demo-note {
+      display: block;
+      font-size: 0.72rem;
+      color: #b997a5;
+      margin-top: 2px;
+    }
+
+    .spotlight-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .spotlight-media {
+      display: grid;
+      place-items: center;
+    }
+
+    .burgundy-pedestal {
+      position: relative;
+      width: 100%;
+      max-width: 360px;
+      aspect-ratio: 4 / 4.6;
+      border-radius: 30px;
+      background: radial-gradient(circle at 50% 45%, rgba(214, 40, 95, 0.34), rgba(14, 6, 13, 0.92));
+      border: 1px solid rgba(255, 133, 169, 0.3);
+      display: grid;
+      place-items: center;
+      padding: 26px;
+    }
+
+    .pedestal-tag {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .spotlight-img-box {
+      width: 240px;
+      height: 310px;
+      display: grid;
+      place-items: center;
+      transition: transform 0.4s ease;
+    }
+
+    .spotlight-card:hover .spotlight-img-box {
+      transform: translateY(-6px) scale(1.04);
+    }
+
+    /* Двухслойный контейнер: SVG-силуэт модели + реальное фото поверх при загрузке */
+    .media-slot {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+    }
+
+    .device-svg-fallback {
+      width: 100%;
+      height: 100%;
+      max-width: 210px;
+      max-height: 260px;
+      filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.55));
+      transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .device-photo {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.52));
+      opacity: 0;
+      transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .device-photo.is-loaded {
+      opacity: 1;
+    }
+
+    .device-svg-fallback.is-hidden {
+      opacity: 0;
+    }
+
+    .battle-arena {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      position: relative;
+    }
+
+    .battle-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+
+    .battle-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .battle-card--apple {
+      background: linear-gradient(170deg, rgba(143, 22, 59, 0.28), var(--bg-card) 58%);
+      border-color: rgba(214, 40, 95, 0.4);
+    }
+
+    .battle-card--samsung {
+      background: linear-gradient(170deg, rgba(139, 92, 246, 0.26), var(--bg-card) 58%);
+      border-color: rgba(139, 92, 246, 0.45);
+    }
+
+    .battle-card--xiaomi {
+      background: linear-gradient(170deg, rgba(0, 245, 212, 0.22), var(--bg-card) 58%);
+      border-color: rgba(0, 245, 212, 0.42);
+    }
+
+    .battle-vs-badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .battle-nickname {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--lime);
+    }
+
+    .battle-media {
+      height: 210px;
+      display: grid;
+      place-items: center;
+      padding: 10px;
+    }
+
+    .battle-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      margin: 0;
+    }
+
+    .battle-stats {
+      display: grid;
+      gap: 8px;
+      font-size: 0.86rem;
+    }
+
+    .battle-stat-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+    }
+
+    .battle-stat-row span {
+      color: var(--text-muted);
+    }
+
+    .battle-stat-row strong {
+      text-align: right;
+    }
+
+    .battle-vote-row {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 8px;
+    }
+
+    .vote-btn {
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.07);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .vote-btn.is-voted,
+    .vote-btn:hover {
+      background: var(--lime);
+      color: #090912;
+      border-color: var(--lime);
+    }
+
+    .catalog-counter {
+      padding: 10px 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.9rem;
+    }
+
+    .filter-dock {
+      background: rgba(18, 18, 35, 0.85);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 28px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .filter-label {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-chip {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-chip:hover {
+      border-color: var(--cyan);
+    }
+
+    .filter-chip.is-active {
+      background: var(--lime);
+      color: #090912;
+      border-color: var(--lime);
+    }
+
+    .filter-row-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .filter-control {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 170px;
+      flex: 1 1 170px;
+    }
+
+    .filter-control label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .filter-control--range strong {
+      color: var(--lime);
+    }
+
+    .select-input {
+      height: 42px;
+      padding: 0 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #0d0d1a;
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+
+    input[type="range"] {
+      accent-color: var(--lime);
+      cursor: pointer;
+      height: 42px;
+    }
+
+    .bento-showcase {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 20px;
+      grid-auto-flow: dense;
+    }
+
+    .phone-card {
+      grid-column: span 4;
+      position: relative;
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+      animation: fadeUp 0.42s ease both;
+    }
+
+    .phone-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+    }
+
+    .phone-card--hero-1 {
+      grid-column: span 7;
+      background: linear-gradient(135deg, rgba(143, 22, 59, 0.34), #161024 65%);
+      border: 1.5px solid rgba(255, 117, 159, 0.55);
+    }
+
+    .phone-card--hero-2 {
+      grid-column: span 5;
+      background: linear-gradient(155deg, rgba(139, 92, 246, 0.32), #121226 68%);
+      border: 1.5px solid rgba(167, 139, 250, 0.55);
+    }
+
+    .phone-card--hero-3 {
+      grid-column: span 6;
+      background: linear-gradient(140deg, rgba(200, 255, 0, 0.16), #121726 65%);
+      border: 1.5px solid rgba(200, 255, 0, 0.5);
+    }
+
+    .phone-card--wide {
+      grid-column: span 6;
+    }
+
+    .phone-card--tall {
+      grid-column: span 4;
+    }
+
+    .phone-card--pixel-xl {
+      background: linear-gradient(160deg, rgba(132, 204, 22, 0.18), #121824 65%);
+      border-color: rgba(163, 230, 53, 0.35);
+    }
+
+    .phone-card--xiaomi {
+      background: linear-gradient(160deg, rgba(0, 245, 212, 0.18), #111927 65%);
+      border-color: rgba(0, 245, 212, 0.38);
+    }
+
+    .phone-card--oneplus {
+      background: linear-gradient(160deg, rgba(255, 107, 0, 0.2), #191322 65%);
+      border-color: rgba(255, 107, 0, 0.42);
+    }
+
+    .phone-card--razr {
+      background: linear-gradient(160deg, rgba(56, 189, 248, 0.22), #15142b 65%);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .phone-card--pixel-a {
+      background: linear-gradient(160deg, rgba(192, 132, 252, 0.22), #161428 65%);
+      border-color: rgba(192, 132, 252, 0.42);
+    }
+
+    .card-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .promo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+
+    .promo-badge--royal {
+      background: linear-gradient(90deg, #ffd166, #ff8fa3);
+      color: #1c050e;
+      border-radius: 999px;
+    }
+
+    .promo-badge--power {
+      background: linear-gradient(90deg, #8b5cf6, #ec4899);
+      color: #fff;
+      border-radius: 10px;
+      transform: skewX(-8deg);
+    }
+
+    .promo-badge--max {
+      background: var(--lime);
+      color: #090912;
+      border-radius: 4px 14px 4px 14px;
+    }
+
+    .promo-badge--photo {
+      background: rgba(163, 230, 53, 0.2);
+      color: #d9f99d;
+      border: 1px solid rgba(163, 230, 53, 0.55);
+      border-radius: 999px;
+    }
+
+    .promo-badge--studio {
+      background: rgba(0, 245, 212, 0.2);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 245, 212, 0.55);
+      border-radius: 10px;
+    }
+
+    .promo-badge--turbo {
+      background: linear-gradient(90deg, #ff6b00, #ff2e7e);
+      color: #fff;
+      border-radius: 999px;
+    }
+
+    .promo-badge--flip {
+      background: rgba(56, 189, 248, 0.22);
+      color: #7dd3fc;
+      border: 1px dashed rgba(125, 211, 252, 0.7);
+      border-radius: 12px;
+    }
+
+    .promo-badge--smart {
+      background: rgba(192, 132, 252, 0.24);
+      color: #e9d5ff;
+      border: 1px solid rgba(192, 132, 252, 0.55);
+      border-radius: 999px;
+    }
+
+    .card-icon-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .mini-action-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(9, 9, 18, 0.55);
+      color: var(--text-main);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 0.95rem;
+    }
+
+    .mini-action-btn:hover {
+      border-color: var(--lime);
+      transform: scale(1.08);
+    }
+
+    .mini-action-btn.is-active {
+      background: rgba(255, 46, 126, 0.28);
+      border-color: var(--pink);
+    }
+
+    .mini-action-btn.is-compared {
+      background: rgba(0, 245, 212, 0.24);
+      border-color: var(--cyan);
+    }
+
+    .card-body-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: center;
+      flex: 1;
+    }
+
+    .phone-card--hero-1 .card-body-split,
+    .phone-card--hero-3 .card-body-split,
+    .phone-card--wide .card-body-split {
+      grid-template-columns: 0.92fr 1.08fr;
+    }
+
+    .card-media {
+      height: 220px;
+      display: grid;
+      place-items: center;
+      padding: 8px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .phone-card--hero-1 .card-media {
+      height: 255px;
+    }
+
+    .phone-card:hover .card-media img,
+    .phone-card:hover .card-media svg {
+      transform: scale(1.07) rotate(-2deg);
+    }
+
+    .card-tag-label {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--lime);
+      margin-bottom: 4px;
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      line-height: 1.25;
+      margin: 0 0 6px;
+    }
+
+    .card-brand-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .card-desc {
+      font-size: 0.88rem;
+      color: #d6daf5;
+      margin: 0 0 12px;
+    }
+
+    .card-specs-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .spec-pill {
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #ebeeff;
+    }
+
+    .card-promo-perk {
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border-left: 3px solid var(--lime);
+      font-size: 0.8rem;
+      color: #e6e9ff;
+      margin-bottom: 12px;
+    }
+
+    .card-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+      margin-top: auto;
+    }
+
+    .card-price-box {
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .card-price-box:hover {
+      transform: scale(1.04);
+    }
+
+    .card-old-price {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .card-price {
+      font-family: var(--font-display);
+      font-size: 1.22rem;
+      color: #fff;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 54px 20px;
+      border-radius: var(--radius-lg);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px dashed var(--border-subtle);
+    }
+
+    .empty-emoji {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+
+    .mood-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .mood-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 16px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .mood-tab:hover {
+      border-color: var(--pink);
+      transform: translateY(-2px);
+    }
+
+    .mood-tab.is-active {
+      background: linear-gradient(135deg, var(--pink), var(--violet));
+      border-color: transparent;
+      box-shadow: 0 12px 26px rgba(255, 46, 126, 0.28);
+    }
+
+    .mood-results {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+    }
+
+    .mood-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      animation: fadeUp 0.35s ease;
+    }
+
+    .mood-card-media {
+      height: 165px;
+      display: grid;
+      place-items: center;
+    }
+
+    .mood-why {
+      font-size: 0.85rem;
+      color: var(--cyan);
+      background: rgba(0, 245, 212, 0.08);
+      border: 1px solid rgba(0, 245, 212, 0.22);
+      padding: 8px 11px;
+      border-radius: 10px;
+    }
+
+    .compare-controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .toggle-diff {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .toggle-diff input {
+      accent-color: var(--cyan);
+      width: 17px;
+      height: 17px;
+    }
+
+    .compare-picker-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .compare-toggle-pill {
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .compare-toggle-pill.is-selected {
+      background: rgba(0, 245, 212, 0.18);
+      border-color: var(--cyan);
+      color: #fff;
+    }
+
+    .compare-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+    }
+
+    .compare-table {
+      width: 100%;
+      min-width: 680px;
+      border-collapse: collapse;
+    }
+
+    .compare-table th,
+    .compare-table td {
+      padding: 15px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: left;
+      vertical-align: top;
+      font-size: 0.88rem;
+    }
+
+    .compare-table th:first-child,
+    .compare-table td:first-child {
+      width: 175px;
+      font-weight: 800;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.02);
+      position: sticky;
+      left: 0;
+      backdrop-filter: blur(8px);
+    }
+
+    .compare-head-cell {
+      text-align: center !important;
+    }
+
+    .compare-head-media {
+      height: 110px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 8px;
+    }
+
+    .compare-row-diff td:not(:first-child) {
+      background: rgba(200, 255, 0, 0.05);
+    }
+
+    .bundles-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .bundle-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.06), rgba(18, 18, 35, 0.96));
+      border: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 20px;
+      align-items: center;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+
+    .bundle-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(200, 255, 0, 0.45);
+    }
+
+    .bundle-visual {
+      height: 130px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.05);
+      display: grid;
+      place-items: center;
+      position: relative;
+      padding: 10px;
+    }
+
+    .bundle-emoji-plus {
+      position: absolute;
+      bottom: -6px;
+      right: -6px;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--lime);
+      color: #090912;
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
+    }
+
+    .bundle-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 4px;
+    }
+
+    .bundle-info h3 {
+      font-family: var(--font-display);
+      font-size: 1.06rem;
+      margin: 0 0 6px;
+    }
+
+    .bundle-info p {
+      margin: 0 0 12px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .bundle-buy {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .bundle-price strong {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+    }
+
+    .bundle-price span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--lime);
+      font-weight: 700;
+    }
+
+    .finale-box {
+      position: relative;
+      text-align: center;
+      padding: clamp(36px, 6vw, 68px) 24px;
+      border-radius: var(--radius-xl);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(200, 255, 0, 0.18), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(255, 46, 126, 0.22), transparent 45%),
+        #131328;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .finale-stickers {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .finale-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 4vw, 3.2rem);
+      margin: 0 0 12px;
+    }
+
+    .finale-desc {
+      max-width: 600px;
+      margin: 0 auto 26px;
+      color: var(--text-muted);
+    }
+
+    .finale-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .roulette-result {
+      margin: 24px auto 0;
+      max-width: 560px;
+      padding: 18px 22px;
+      border-radius: 20px;
+      background: rgba(9, 9, 18, 0.8);
+      border: 1px solid var(--lime);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      animation: fadeUp 0.35s ease;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 36px 0 48px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .footer-note {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      max-width: 620px;
+      margin: 10px 0 0;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .footer-links a:hover {
+      color: var(--lime);
+    }
+
+    .modal-backdrop[hidden],
+    .drawer[hidden] {
+      display: none;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(5, 5, 12, 0.78);
+      backdrop-filter: blur(10px);
+      display: grid;
+      place-items: center;
+      padding: 18px;
+    }
+
+    .modal-window {
+      position: relative;
+      width: min(880px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: var(--radius-xl);
+      background: #141428;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: clamp(20px, 3vw, 34px);
+      box-shadow: var(--shadow-glow);
+      animation: fadeUp 0.25s ease;
+    }
+
+    .modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(9, 9, 18, 0.85);
+      color: #fff;
+      cursor: pointer;
+      font-size: 1rem;
+      z-index: 2;
+    }
+
+    .modal-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 26px;
+      align-items: start;
+    }
+
+    .modal-media-box {
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.08), transparent 70%);
+      border-radius: 24px;
+      border: 1px solid var(--border-subtle);
+      padding: 24px;
+      min-height: 290px;
+      display: grid;
+      place-items: center;
+    }
+
+    .modal-specs-table {
+      display: grid;
+      gap: 8px;
+      margin: 16px 0;
+    }
+
+    .modal-spec-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 0.86rem;
+    }
+
+    .modal-spec-row span {
+      color: var(--text-muted);
+    }
+
+    .modal-spec-row strong {
+      text-align: right;
+    }
+
+    .drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(5, 5, 12, 0.7);
+      backdrop-filter: blur(6px);
+    }
+
+    .drawer-panel {
+      position: relative;
+      width: min(440px, 100%);
+      height: 100%;
+      background: #111122;
+      border-left: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      z-index: 1;
+    }
+
+    .drawer-head {
+      padding: 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .drawer-head h2 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      margin: 0;
+    }
+
+    .drawer-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .drawer-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .drawer-item {
+      display: grid;
+      grid-template-columns: 62px 1fr;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      align-items: center;
+    }
+
+    .drawer-item-media {
+      width: 62px;
+      height: 68px;
+      display: grid;
+      place-items: center;
+    }
+
+    .qty-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .drawer-footer {
+      padding: 18px 20px 22px;
+      border-top: 1px solid var(--border-subtle);
+      background: rgba(9, 9, 18, 0.9);
+      display: grid;
+      gap: 12px;
+    }
+
+    .promo-input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .promo-input-row input {
+      flex: 1;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+    }
+
+    .cart-summary {
+      display: grid;
+      gap: 5px;
+      font-size: 0.9rem;
+    }
+
+    .cart-summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.16);
+    }
+
+    .toast-stack {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 140;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: min(360px, calc(100vw - 32px));
+    }
+
+    .toast {
+      padding: 13px 16px;
+      border-radius: 16px;
+      background: rgba(15, 15, 32, 0.95);
+      border: 1px solid var(--lime);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      animation: slideToast 0.28s ease;
+    }
+
+    @keyframes slideToast {
+      from { opacity: 0; transform: translateY(14px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 1080px) {
+      .main-nav {
+        display: none;
+        position: absolute;
+        top: 74px;
+        left: 0;
+        right: 0;
+        background: rgba(11, 11, 22, 0.98);
+        border-bottom: 1px solid var(--border-subtle);
+        padding: 18px 20px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+
+      .main-nav.is-open {
+        display: flex;
+      }
+
+      .burger-btn {
+        display: inline-flex;
+      }
+
+      .hero-grid,
+      .spotlight-card,
+      .modal-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .battle-arena {
+        grid-template-columns: 1fr;
+      }
+
+      .phone-card--hero-1,
+      .phone-card--hero-2,
+      .phone-card--hero-3,
+      .phone-card--wide,
+      .phone-card--tall,
+      .phone-card {
+        grid-column: span 6;
+      }
+
+      .phone-card--hero-1 .card-body-split,
+      .phone-card--hero-3 .card-body-split,
+      .phone-card--wide .card-body-split {
+        grid-template-columns: 1fr;
+      }
+
+      .bundles-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      section {
+        padding: 52px 0;
+      }
+
+      .btn-label {
+        display: none;
+      }
+
+      .phone-card--hero-1,
+      .phone-card--hero-2,
+      .phone-card--hero-3,
+      .phone-card--wide,
+      .phone-card--tall,
+      .phone-card {
+        grid-column: span 12;
+      }
+
+      .spotlight-specs {
+        grid-template-columns: 1fr;
+      }
+
+      .bundle-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .bundle-visual {
+        margin-inline: auto;
+        width: 130px;
+      }
+
+      .bundle-buy {
+        justify-content: center;
+      }
+
+      .roulette-result {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .floating-badge--top {
+        top: 10px;
+        left: 10px;
+      }
+
+      .floating-badge--bottom {
+        bottom: 10px;
+        right: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-canvas" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand-logo" aria-label="HYPERPOCKET — на главную">
+        <span class="logo-bolt">⚡</span>
+        <span class="logo-text">HYPER<span>POCKET</span></span>
+        <span class="logo-tag">2026</span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Основная навигация">
+        <a href="#spotlight">Главная акция</a>
+        <a href="#battle">Битва титанов</a>
+        <a href="#catalog">Витрина</a>
+        <a href="#mood-picker">По настроению</a>
+        <a href="#compare">Сравнение</a>
+        <a href="#bundles">Комплекты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#compare" class="icon-btn" id="headerCompareBtn" aria-label="Перейти к сравнению">
+          <span aria-hidden="true">⚔️</span>
+          <span class="btn-label">Сравнить</span>
+          <span class="badge-count" id="compareCount">3</span>
+        </a>
+        <button type="button" class="icon-btn" id="openFavBtn" aria-label="Открыть избранное">
+          <span aria-hidden="true">💖</span>
+          <span class="badge-count" id="favCount">0</span>
+        </button>
+        <button type="button" class="icon-btn icon-btn--cart" id="openCartBtn" aria-label="Открыть корзину">
+          <span aria-hidden="true">🛒</span>
+          <span class="btn-label">Корзина</span>
+          <span class="badge-count" id="cartCount">0</span>
+        </button>
+        <button type="button" class="burger-btn" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false" aria-controls="mainNav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- БЛОК 1. ГЛАВНЫЙ ЭКРАН -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="sticker-row">
+            <span class="sticker sticker--lime">🔥 НЕ СКУЧНЫЙ МАГАЗИН</span>
+            <span class="sticker sticker--pink">✨ ЛЮБОВЬ С ПЕРВОГО КАСАНИЯ</span>
+          </div>
+          <h1 class="hero-title">
+            ТВОЙ <span class="text-gradient">КАРМАННЫЙ</span> КОСМОС
+          </h1>
+          <p class="hero-subtitle">
+            Смартфон — это больше, чем гаджет. Это твой стиль, настроение и целый мир в кармане!
+            Выбирай своего карманного монстра — без унылых витрин и скучных ценников.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#catalog" class="btn btn--primary btn--xl">
+              Ворваться в каталог <span aria-hidden="true">🚀</span>
+            </a>
+            <a href="#mood-picker" class="btn btn--ghost btn--xl">
+              Подобрать по вайбу <span aria-hidden="true">🎭</span>
+            </a>
+          </div>
+          <div class="hero-micro-messages">
+            <div class="micro-pill">📸 «Снимай так, будто ты профи»</div>
+            <div class="micro-pill">⚡ «Заряди свою реальность»</div>
+            <div class="micro-pill">🛸 «Больше возможностей. Меньше скуки»</div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-stage">
+            <div class="stage-ring stage-ring--outer"></div>
+            <div class="stage-ring stage-ring--inner"></div>
+            <div class="floating-badge floating-badge--top">
+              <span>120–165 Гц</span>
+              <small>Ультраплавность</small>
+            </div>
+            <div class="floating-badge floating-badge--bottom">
+              <span>До 7300 мАч</span>
+              <small>Без розетки</small>
+            </div>
+            <div class="hero-phone-showcase" id="heroShowcase">
+              <div class="hero-phone-visual-wrap js-open-modal" data-id="iphone-18-pro" style="cursor:pointer;">
+                <div class="media-slot">
+                  <svg class="device-svg-fallback" viewBox="0 0 180 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Apple iPhone 18 Pro 1Tb">
+                    <defs><linearGradient id="ssr-hero-iphone" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7A1634"/><stop offset="100%" stop-color="#0B0C14"/></linearGradient></defs>
+                    <rect x="24" y="14" width="112" height="192" rx="22" fill="url(#ssr-hero-iphone)" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
+                    <rect x="34" y="28" width="54" height="54" rx="15" fill="#460B1D" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+                    <circle cx="48" cy="42" r="9.5" fill="#101218" stroke="#9E1B42" stroke-width="2"/><circle cx="48" cy="68" r="9.5" fill="#101218" stroke="#9E1B42" stroke-width="2"/><circle cx="72" cy="55" r="9.5" fill="#101218" stroke="#9E1B42" stroke-width="2"/>
+                    <text x="80" y="182" text-anchor="middle" fill="rgba(255,255,255,0.72)" font-size="9.5" font-weight="700" font-family="sans-serif">APPLE</text>
+                  </svg>
+                  <img class="device-photo" src="https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/iphone-18-pro.png" alt="Apple iPhone 18 Pro 1Tb (Бургунди)" referrerpolicy="no-referrer" onload="this.classList.add('is-loaded');this.previousElementSibling.classList.add('is-hidden');" onerror="this.remove();" />
+                </div>
+              </div>
+              <div class="hero-phone-caption">
+                <strong>Apple iPhone 18 Pro 1Tb • Бургунди</strong>
+                <span>👑 Королевский выбор — 159 990 ₽</span>
+              </div>
+            </div>
+          </div>
+          <div class="hero-switcher" id="heroSwitcher" aria-label="Выбор смартфона на главном экране">
+            <button type="button" class="hero-dot-btn is-active" data-hero-idx="0">Apple</button>
+            <button type="button" class="hero-dot-btn" data-hero-idx="1">Samsung</button>
+            <button type="button" class="hero-dot-btn" data-hero-idx="2">Xiaomi</button>
+            <button type="button" class="hero-dot-btn" data-hero-idx="3">Motorola</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="marquee-strip" aria-hidden="true">
+        <div class="marquee-track">
+          <span>⚡ ТВОЙ КАРМАННЫЙ КОСМОС</span>
+          <span>•</span>
+          <span>📸 МИР СЛИШКОМ БОЛЬШОЙ ДЛЯ МАЛЕНЬКОГО ЭКРАНА</span>
+          <span>•</span>
+          <span>🔥 ЭТОТ КРАСАВЧИК ДАВНО ЖДЁТ ТЕБЯ</span>
+          <span>•</span>
+          <span>🚀 ВНИМАНИЕ: ВОЗМОЖНА ЛЮБОВЬ С ПЕРВОГО КАСАНИЯ</span>
+          <span>•</span>
+          <span>⚡ ТВОЙ КАРМАННЫЙ КОСМОС</span>
+          <span>•</span>
+          <span>📸 МИР СЛИШКОМ БОЛЬШОЙ ДЛЯ МАЛЕНЬКОГО ЭКРАНА</span>
+          <span>•</span>
+          <span>🔥 ЭТОТ КРАСАВЧИК ДАВНО ЖДЁТ ТЕБЯ</span>
+          <span>•</span>
+          <span>🚀 ВНИМАНИЕ: ВОЗМОЖНА ЛЮБОВЬ С ПЕРВОГО КАСАНИЯ</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- БЛОК 2. ГЛАВНАЯ АКЦИЯ (iPhone 18 Pro Бургунди) -->
+    <section class="spotlight-section" id="spotlight">
+      <div class="container">
+        <div class="spotlight-card">
+          <div class="spotlight-glow" aria-hidden="true"></div>
+          <div class="spotlight-info">
+            <div class="promo-ribbon promo-ribbon--royal">👑 ГЛАВНАЯ АКЦИЯ: «КОРОЛЕВСКИЙ ВЫБОР»</div>
+            <h2 class="spotlight-title">Apple iPhone 18 Pro <span>1Tb</span></h2>
+            <p class="spotlight-color-badge">
+              <span class="color-dot color-dot--burgundy"></span>
+              Эксклюзивный цвет: <strong>бургунди</strong>
+            </p>
+            <p class="spotlight-desc">
+              Благородный оттенок выдержанного бургунди, терабайт свободы, OLED-дисплей 6.3" на 120 Гц и мощь нового поколения.
+              Этот красавчик давно ждёт тебя — и приходит не с пустыми руками.
+            </p>
+
+            <ul class="spotlight-specs">
+              <li><span>Экран</span><strong>6.3" OLED • 120 Гц</strong></li>
+              <li><span>Память</span><strong>1 ТБ</strong></li>
+              <li><span>SIM-карты</span><strong>nano SIM + eSIM</strong></li>
+              <li><span>Цвет</span><strong>бургунди</strong></li>
+            </ul>
+
+            <div class="spotlight-gift">
+              <span class="gift-icon" aria-hidden="true">🎁</span>
+              <div>
+                <strong>Премиальный подарок к заказу:</strong>
+                <p>Фирменный чехол MagSafe Burgundy Velvet + защитное стекло с установкой бесплатно</p>
+              </div>
+            </div>
+
+            <div class="spotlight-buy-row">
+              <div class="price-stack">
+                <span class="old-price">179 990 ₽</span>
+                <div class="new-price-wrap">
+                  <span class="new-price">159 990 ₽</span>
+                  <span class="discount-pill">-20 000 ₽</span>
+                </div>
+                <small class="demo-note">*Демонстрационная акционная цена</small>
+              </div>
+              <div class="spotlight-btns">
+                <button type="button" class="btn btn--burgundy btn--lg js-add-cart" data-id="iphone-18-pro">
+                  Забрать короля в корзину 👑
+                </button>
+                <button type="button" class="btn btn--outline-light js-open-modal" data-id="iphone-18-pro">
+                  Все детали
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="spotlight-media">
+            <div class="burgundy-pedestal">
+              <div class="pedestal-tag">1 TB • BURGUNDY</div>
+              <div class="spotlight-img-box" id="spotlightImgBox">
+                <div class="media-slot">
+                  <svg class="device-svg-fallback" viewBox="0 0 180 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Apple iPhone 18 Pro 1Tb">
+                    <defs><linearGradient id="ssr-spot-iphone" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7A1634"/><stop offset="100%" stop-color="#0B0C14"/></linearGradient></defs>
+                    <rect x="24" y="14" width="112" height="192" rx="22" fill="url(#ssr-spot-iphone)" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
+                    <rect x="34" y="28" width="54" height="54" rx="15" fill="#460B1D" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+                    <circle cx="48" cy="42" r="9.5" fill="#101218" stroke="#9E1B42" stroke-width="2"/><circle cx="48" cy="68" r="9.5" fill="#101218" stroke="#9E1B42" stroke-width="2"/><circle cx="72" cy="55" r="9.5" fill="#101218" stroke="#9E1B42" stroke-width="2"/>
+                    <text x="80" y="182" text-anchor="middle" fill="rgba(255,255,255,0.72)" font-size="9.5" font-weight="700" font-family="sans-serif">APPLE</text>
+                  </svg>
+                  <img class="device-photo" src="https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/iphone-18-pro.png" alt="Apple iPhone 18 Pro 1Tb (бургунди)" referrerpolicy="no-referrer" onload="this.classList.add('is-loaded');this.previousElementSibling.classList.add('is-hidden');" onerror="this.remove();" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- БЛОК 3. ФЛАГМАНСКАЯ БИТВА -->
+    <section class="battle-section" id="battle">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">⚔️ АРЕНА ТЕХНОЛОГИЙ</span>
+          <h2 class="section-title">Флагманская битва титанов</h2>
+          <p class="section-desc">
+            Три абсолютных тяжеловеса 2026 года сошлись лицом к лицу. Выбери своего фаворита или отправь всю троицу в сравнение!
+          </p>
+        </div>
+
+        <div class="battle-arena" id="battleArena">
+          <article class="battle-card battle-card--apple">
+            <span class="battle-vs-badge">VS №1</span>
+            <span class="battle-nickname">Аристократ в бургунди • Титановая классика</span>
+            <div class="battle-media">
+              <div class="media-slot">
+                <svg class="device-svg-fallback" viewBox="0 0 180 220" xmlns="http://www.w3.org/2000/svg"><rect x="24" y="14" width="112" height="192" rx="22" fill="#7A1634" stroke="rgba(255,255,255,0.28)" stroke-width="2"/><rect x="34" y="28" width="54" height="54" rx="15" fill="#460B1D"/><circle cx="48" cy="42" r="9.5" fill="#101218" stroke="#9E1B42" stroke-width="2"/><circle cx="48" cy="68" r="9.5" fill="#101218" stroke="#9E1B42" stroke-width="2"/><circle cx="72" cy="55" r="9.5" fill="#101218" stroke="#9E1B42" stroke-width="2"/></svg>
+                <img class="device-photo" src="https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/iphone-18-pro.png" alt="Apple iPhone 18 Pro 1Tb" referrerpolicy="no-referrer" onload="this.classList.add('is-loaded');this.previousElementSibling.classList.add('is-hidden');" onerror="this.remove();" />
+              </div>
+            </div>
+            <h3>Apple iPhone 18 Pro 1Tb</h3>
+            <div class="battle-stats">
+              <div class="battle-stat-row"><span>Экран</span><strong>6.3" OLED, 120 Гц</strong></div>
+              <div class="battle-stat-row"><span>Чип</span><strong>Apple A20 Pro (2 нм)</strong></div>
+              <div class="battle-stat-row"><span>Камера</span><strong>48 МП + 48 МП + 48 МП</strong></div>
+              <div class="battle-stat-row"><span>Память / Цвет</span><strong>1 ТБ • бургунди</strong></div>
+            </div>
+            <div class="battle-vote-row">
+              <button type="button" class="vote-btn" data-vote-id="iphone-18-pro">🔥 Голос (142)</button>
+              <button type="button" class="btn btn--primary btn--sm js-add-cart" data-id="iphone-18-pro">159 990 ₽</button>
+            </div>
+          </article>
+
+          <article class="battle-card battle-card--samsung">
+            <span class="battle-vs-badge">VS №2</span>
+            <span class="battle-nickname">Генерал со стилусом • Ультра-интеллект</span>
+            <div class="battle-media">
+              <div class="media-slot">
+                <svg class="device-svg-fallback" viewBox="0 0 180 220" xmlns="http://www.w3.org/2000/svg"><rect x="24" y="14" width="112" height="192" rx="22" fill="#1B1D26" stroke="rgba(255,255,255,0.28)" stroke-width="2"/><circle cx="44" cy="38" r="8.5" fill="#0B0C10" stroke="#71768A" stroke-width="2"/><circle cx="44" cy="60" r="8.5" fill="#0B0C10" stroke="#71768A" stroke-width="2"/><circle cx="44" cy="82" r="8.5" fill="#0B0C10" stroke="#71768A" stroke-width="2"/><rect x="148" y="65" width="7" height="120" rx="3.5" fill="#2A2D3B" stroke="#8B5CF6" stroke-width="1"/></svg>
+                <img class="device-photo" src="https://wmstatic.global.ssl.fastly.net/ml/031126-f-af43d6c5-68fe-4b7a-a745-e995562c1ff7.png?width=320&height=320&whitespace=true" alt="Samsung Galaxy S26 Ultra 12/256Gb" referrerpolicy="no-referrer" onload="this.classList.add('is-loaded');this.previousElementSibling.classList.add('is-hidden');" onerror="this.remove();" />
+              </div>
+            </div>
+            <h3>Samsung Galaxy S26 Ultra 12/256Gb</h3>
+            <div class="battle-stats">
+              <div class="battle-stat-row"><span>Экран</span><strong>6.9" AMOLED, 120 Гц</strong></div>
+              <div class="battle-stat-row"><span>Чип</span><strong>Snapdragon 8 Elite Gen 5 for Galaxy</strong></div>
+              <div class="battle-stat-row"><span>Камера</span><strong>200 МП (f/1.4) + 50 МП 5x</strong></div>
+              <div class="battle-stat-row"><span>Память / Цвет</span><strong>12/256 ГБ • чёрный</strong></div>
+            </div>
+            <div class="battle-vote-row">
+              <button type="button" class="vote-btn" data-vote-id="galaxy-s26-ultra">🔥 Голос (138)</button>
+              <button type="button" class="btn btn--primary btn--sm js-add-cart" data-id="galaxy-s26-ultra">124 990 ₽</button>
+            </div>
+          </article>
+
+          <article class="battle-card battle-card--xiaomi">
+            <span class="battle-vs-badge">VS №3</span>
+            <span class="battle-nickname">Линзовый терминатор • Оптика Leica</span>
+            <div class="battle-media">
+              <div class="media-slot">
+                <svg class="device-svg-fallback" viewBox="0 0 180 220" xmlns="http://www.w3.org/2000/svg"><rect x="24" y="14" width="112" height="192" rx="22" fill="#1D4D4A" stroke="rgba(255,255,255,0.28)" stroke-width="2"/><circle cx="80" cy="64" r="34" fill="#0E1416" stroke="#00F5D4" stroke-width="2.2"/><circle cx="80" cy="64" r="24" fill="#161D22"/></svg>
+                <img class="device-photo" src="https://i02.appmifile.com/453_operator_sg/07/02/2026/4a46977e59ecd24fd3dc96de5a681a8a.png" alt="Xiaomi 17 Ultra" referrerpolicy="no-referrer" onload="this.classList.add('is-loaded');this.previousElementSibling.classList.add('is-hidden');" onerror="this.remove();" />
+              </div>
+            </div>
+            <h3>Xiaomi 17 Ultra</h3>
+            <div class="battle-stats">
+              <div class="battle-stat-row"><span>Экран</span><strong>6.9" LTPO HyperRGB OLED, 120 Гц</strong></div>
+              <div class="battle-stat-row"><span>Чип</span><strong>Snapdragon 8 Elite Gen 5</strong></div>
+              <div class="battle-stat-row"><span>Камера</span><strong>Leica 50 МП 1" + 200 МП зум</strong></div>
+              <div class="battle-stat-row"><span>Память / Цвет</span><strong>16/512 ГБ • Starlit Green</strong></div>
+            </div>
+            <div class="battle-vote-row">
+              <button type="button" class="vote-btn" data-vote-id="xiaomi-17-ultra">🔥 Голос (129)</button>
+              <button type="button" class="btn btn--primary btn--sm js-add-cart" data-id="xiaomi-17-ultra">119 990 ₽</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- БЛОК 4. ОСНОВНАЯ ТОВАРНАЯ ВИТРИНА (Все 8 смартфонов) -->
+    <section class="catalog-section" id="catalog">
+      <div class="container">
+        <div class="section-head section-head--row">
+          <div>
+            <span class="section-kicker">🛍️ НЕОБЫЧНАЯ ВИТРИНА</span>
+            <h2 class="section-title">Выбери своего карманного монстра</h2>
+            <p class="section-desc">
+              Восемь ярких характеров — от премиальных камерофонов и игровых зверей до дерзкой раскладушки.
+            </p>
+          </div>
+          <div class="catalog-counter">
+            Найдено моделей: <strong id="visibleCount">8</strong> из 8
+          </div>
+        </div>
+
+        <div class="filter-dock" aria-label="Фильтры и сортировка смартфонов">
+          <div class="filter-group">
+            <span class="filter-label">Бренд:</span>
+            <div class="chip-row" id="brandFilters">
+              <button type="button" class="filter-chip is-active" data-brand="all">Все (8)</button>
+              <button type="button" class="filter-chip" data-brand="Apple">Apple</button>
+              <button type="button" class="filter-chip" data-brand="Samsung">Samsung</button>
+              <button type="button" class="filter-chip" data-brand="TECNO">TECNO</button>
+              <button type="button" class="filter-chip" data-brand="Google">Google</button>
+              <button type="button" class="filter-chip" data-brand="Xiaomi">Xiaomi</button>
+              <button type="button" class="filter-chip" data-brand="OnePlus">OnePlus</button>
+              <button type="button" class="filter-chip" data-brand="Motorola">Motorola</button>
+            </div>
+          </div>
+
+          <div class="filter-row-bottom">
+            <div class="filter-control">
+              <label for="priceFilter">Бюджет:</label>
+              <select id="priceFilter" class="select-input">
+                <option value="all">Любая цена</option>
+                <option value="budget">До 55 000 ₽</option>
+                <option value="mid">55 000 – 115 000 ₽</option>
+                <option value="premium">От 115 000 ₽</option>
+              </select>
+            </div>
+
+            <div class="filter-control filter-control--range">
+              <label for="priceRange">Макс. цена: <strong id="priceRangeVal">180 000 ₽</strong></label>
+              <input type="range" id="priceRange" min="35000" max="180000" step="5000" value="180000" />
+            </div>
+
+            <div class="filter-control">
+              <label for="featureFilter">Фишка:</label>
+              <select id="featureFilter" class="select-input">
+                <option value="all">Все характеристики</option>
+                <option value="144hz">Экран 144–165 Гц</option>
+                <option value="big-battery">Батарея 6000+ мАч</option>
+                <option value="esim">Поддержка eSIM</option>
+                <option value="foldable">Складной экран</option>
+                <option value="top-camera">Супер-камера / Leica / 200 МП</option>
+              </select>
+            </div>
+
+            <div class="filter-control">
+              <label for="sortSelect">Сортировка:</label>
+              <select id="sortSelect" class="select-input">
+                <option value="featured">Сначала главные хиты</option>
+                <option value="popularity">По популярности</option>
+                <option value="price-asc">Цена: по возрастанию</option>
+                <option value="price-desc">Цена: по убыванию</option>
+                <option value="discount">По размеру выгоды</option>
+              </select>
+            </div>
+
+            <button type="button" class="btn btn--ghost btn--sm" id="resetFiltersBtn">Сбросить ↺</button>
+          </div>
+        </div>
+
+        <div class="bento-showcase" id="catalogGrid">
+          <!-- 1. Apple iPhone 18 Pro 1Tb -->
+          <article class="phone-card phone-card--hero-1">
+            <div class="card-top-bar">
+              <span class="promo-badge promo-badge--royal">👑 Королевский выбор</span>
+              <div class="card-icon-actions">
+                <button type="button" class="mini-action-btn js-toggle-compare is-compared" data-id="iphone-18-pro" title="Сравнить">⚔️</button>
+                <button type="button" class="mini-action-btn js-toggle-fav" data-id="iphone-18-pro" title="В избранное">🤍</button>
+              </div>
+            </div>
+            <div class="card-body-split">
+              <div class="card-media js-open-modal" data-id="iphone-18-pro">
+                <div class="media-slot">
+                  <svg class="device-svg-fallback" viewBox="0 0 180 220" xmlns="http://www.w3.org/2000/svg"><rect x="24" y="14" width="112" height="192" rx="22" fill="#7A1634" stroke="rgba(255,255,255,0.28)" stroke-width="2"/><rect x="34" y="28" width="54" height="54" rx="15" fill="#460B1D"/><circle cx="48" cy="42" r="9.5" fill="#101218" stroke="#9E1B42" stroke-width="2"/><circle cx="48" cy="68" r="9.5" fill="#101218" stroke="#9E1B42" stroke-width="2"/><circle cx="72" cy="55" r="9.5" fill="#101218" stroke="#9E1B42" stroke-width="2"/></svg>
+                  <img class="device-photo" src="https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/iphone-18-pro.png" alt="Apple iPhone 18 Pro 1Tb (бургунди)" referrerpolicy="no-referrer" onload="this.classList.add('is-loaded');this.previousElementSibling.classList.add('is-hidden');" onerror="this.remove();" />
+                </div>
+              </div>
+              <div class="card-info">
+                <span class="card-tag-label">✦ Для тех, кто любит максимум</span>
+                <h3 class="card-title">Apple iPhone 18 Pro 1Tb</h3>
+                <div class="card-brand-meta">Apple • 1 ТБ • бургунди</div>
+                <p class="card-desc">Благородный оттенок бургунди, терабайт встроенной памяти, яркий 6.3" OLED-экран 120 Гц и мощь нового чипа A20 Pro.</p>
+                <div class="card-specs-chips">
+                  <span class="spec-pill">6.3" OLED 120 Гц</span><span class="spec-pill">1 ТБ</span><span class="spec-pill">nano SIM + eSIM</span><span class="spec-pill">бургунди</span>
+                </div>
+                <div class="card-promo-perk">Специальная цена + подарок: чехол MagSafe Burgundy Velvet и защитное стекло</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="card-price-box js-open-modal" data-id="iphone-18-pro"><span class="card-old-price">179 990 ₽ • выгода 20 000 ₽</span><span class="card-price">159 990 ₽</span></div>
+              <div class="card-actions"><button type="button" class="btn btn--outline-light btn--sm js-open-modal" data-id="iphone-18-pro">Подробнее</button><button type="button" class="btn btn--primary btn--sm js-add-cart" data-id="iphone-18-pro">В корзину 🛒</button></div>
+            </div>
+          </article>
+
+          <!-- 2. Samsung Galaxy S26 Ultra 12/256Gb -->
+          <article class="phone-card phone-card--hero-2">
+            <div class="card-top-bar">
+              <span class="promo-badge promo-badge--power">⚡ Мощь без компромиссов</span>
+              <div class="card-icon-actions">
+                <button type="button" class="mini-action-btn js-toggle-compare is-compared" data-id="galaxy-s26-ultra" title="Сравнить">⚔️</button>
+                <button type="button" class="mini-action-btn js-toggle-fav" data-id="galaxy-s26-ultra" title="В избранное">🤍</button>
+              </div>
+            </div>
+            <div class="card-body-split">
+              <div class="card-media js-open-modal" data-id="galaxy-s26-ultra">
+                <div class="media-slot">
+                  <svg class="device-svg-fallback" viewBox="0 0 180 220" xmlns="http://www.w3.org/2000/svg"><rect x="24" y="14" width="112" height="192" rx="22" fill="#1B1D26" stroke="rgba(255,255,255,0.28)" stroke-width="2"/><circle cx="44" cy="38" r="8.5" fill="#0B0C10" stroke="#71768A" stroke-width="2"/><circle cx="44" cy="60" r="8.5" fill="#0B0C10" stroke="#71768A" stroke-width="2"/><circle cx="44" cy="82" r="8.5" fill="#0B0C10" stroke="#71768A" stroke-width="2"/><rect x="148" y="65" width="7" height="120" rx="3.5" fill="#2A2D3B" stroke="#8B5CF6" stroke-width="1"/></svg>
+                  <img class="device-photo" src="https://wmstatic.global.ssl.fastly.net/ml/031126-f-af43d6c5-68fe-4b7a-a745-e995562c1ff7.png?width=320&height=320&whitespace=true" alt="Samsung Galaxy S26 Ultra 12/256Gb (чёрный)" referrerpolicy="no-referrer" onload="this.classList.add('is-loaded');this.previousElementSibling.classList.add('is-hidden');" onerror="this.remove();" />
+                </div>
+              </div>
+              <div class="card-info">
+                <span class="card-tag-label">✦ Технологический зверь</span>
+                <h3 class="card-title">Samsung Galaxy S26 Ultra 12/256Gb</h3>
+                <div class="card-brand-meta">Samsung • 12/256 ГБ • чёрный</div>
+                <p class="card-desc">Огромный 6.9" AMOLED-дисплей 120 Гц, батарея 5000 мАч, встроенный S Pen, 200 МП камера и защита экрана Privacy Display.</p>
+                <div class="card-specs-chips">
+                  <span class="spec-pill">6.9" AMOLED 120 Гц</span><span class="spec-pill">5000 мАч</span><span class="spec-pill">2 nano SIM + 2 eSIM</span><span class="spec-pill">чёрный</span>
+                </div>
+                <div class="card-promo-perk">Скидка 15 000 ₽ + бонус: быстрый адаптер 60 Вт и 5 000 бонусов на аксессуары</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="card-price-box js-open-modal" data-id="galaxy-s26-ultra"><span class="card-old-price">139 990 ₽ • выгода 15 000 ₽</span><span class="card-price">124 990 ₽</span></div>
+              <div class="card-actions"><button type="button" class="btn btn--outline-light btn--sm js-open-modal" data-id="galaxy-s26-ultra">Подробнее</button><button type="button" class="btn btn--primary btn--sm js-add-cart" data-id="galaxy-s26-ultra">В корзину 🛒</button></div>
+            </div>
+          </article>
+
+          <!-- 3. TECNO Camon 50 12/256Gb -->
+          <article class="phone-card phone-card--hero-3">
+            <div class="card-top-bar">
+              <span class="promo-badge promo-badge--max">🔋 Максимум возможностей</span>
+              <div class="card-icon-actions">
+                <button type="button" class="mini-action-btn js-toggle-compare is-compared" data-id="tecno-camon-50" title="Сравнить">⚔️</button>
+                <button type="button" class="mini-action-btn js-toggle-fav" data-id="tecno-camon-50" title="В избранное">🤍</button>
+              </div>
+            </div>
+            <div class="card-body-split">
+              <div class="card-media js-open-modal" data-id="tecno-camon-50">
+                <div class="media-slot">
+                  <svg class="device-svg-fallback" viewBox="0 0 180 220" xmlns="http://www.w3.org/2000/svg"><rect x="24" y="14" width="112" height="192" rx="22" fill="#181A20" stroke="rgba(255,255,255,0.28)" stroke-width="2"/><rect x="33" y="26" width="38" height="74" rx="18" fill="#0F1117" stroke="rgba(200,255,0,0.45)" stroke-width="1.5"/><circle cx="52" cy="43" r="10" fill="#1F2430"/><circle cx="52" cy="70" r="9" fill="#1F2430"/></svg>
+                  <img class="device-photo" src="https://d13pvy8xd75yde.cloudfront.net/camon/CN5-%E6%9C%88%E5%BD%B1%E9%BB%91.png" alt="TECNO Camon 50 12/256Gb (чёрный)" referrerpolicy="no-referrer" onload="this.classList.add('is-loaded');this.previousElementSibling.classList.add('is-hidden');" onerror="this.remove();" />
+                </div>
+              </div>
+              <div class="card-info">
+                <span class="card-tag-label">✦ Заряда хватит на приключения</span>
+                <h3 class="card-title">TECNO Camon 50 12/256Gb</h3>
+                <div class="card-brand-meta">TECNO • 12/256 ГБ • чёрный</div>
+                <p class="card-desc">Ультраплавный 6.78" AMOLED 144 Гц, мощнейшая батарея 6500 мАч, сенсор Sony LYTIA 700C и защита вплоть до IP69K.</p>
+                <div class="card-specs-chips">
+                  <span class="spec-pill">6.78" AMOLED 144 Гц</span><span class="spec-pill">6500 мАч</span><span class="spec-pill">2 nano SIM</span><span class="spec-pill">чёрный</span>
+                </div>
+                <div class="card-promo-perk">Специальная цена + комплект аксессуаров: защитное стекло, чехол и кабель 45 Вт</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="card-price-box js-open-modal" data-id="tecno-camon-50"><span class="card-old-price">43 990 ₽ • выгода 7 000 ₽</span><span class="card-price">36 990 ₽</span></div>
+              <div class="card-actions"><button type="button" class="btn btn--outline-light btn--sm js-open-modal" data-id="tecno-camon-50">Подробнее</button><button type="button" class="btn btn--primary btn--sm js-add-cart" data-id="tecno-camon-50">В корзину 🛒</button></div>
+            </div>
+          </article>
+
+          <!-- 4. Google Pixel 11 Pro XL -->
+          <article class="phone-card phone-card--tall phone-card--pixel-xl">
+            <div class="card-top-bar">
+              <span class="promo-badge promo-badge--photo">📸 Фотоохотник</span>
+              <div class="card-icon-actions">
+                <button type="button" class="mini-action-btn js-toggle-compare" data-id="pixel-11-pro-xl" title="Сравнить">⚔️</button>
+                <button type="button" class="mini-action-btn js-toggle-fav" data-id="pixel-11-pro-xl" title="В избранное">🤍</button>
+              </div>
+            </div>
+            <div class="card-body-split">
+              <div class="card-media js-open-modal" data-id="pixel-11-pro-xl">
+                <div class="media-slot">
+                  <svg class="device-svg-fallback" viewBox="0 0 180 220" xmlns="http://www.w3.org/2000/svg"><rect x="24" y="14" width="112" height="192" rx="22" fill="#6E7755" stroke="rgba(255,255,255,0.28)" stroke-width="2"/><rect x="26" y="40" width="108" height="30" rx="15" fill="#23261D"/><rect x="38" y="47" width="54" height="16" rx="8" fill="#0D0F0B"/></svg>
+                  <img class="device-photo" src="https://www.devicespecifications.com/images/model/229d680b/320/main.jpg" alt="Google Pixel 11 Pro XL" referrerpolicy="no-referrer" onload="this.classList.add('is-loaded');this.previousElementSibling.classList.add('is-hidden');" onerror="this.remove();" />
+                </div>
+              </div>
+              <div class="card-info">
+                <span class="card-tag-label">✦ Фото — просто космос</span>
+                <h3 class="card-title">Google Pixel 11 Pro XL</h3>
+                <div class="card-brand-meta">Google • 12/256 ГБ • Оливковый</div>
+                <p class="card-desc">Искусственный интеллект Google Tensor G6, экран Super Actua 6.8" до 3600 нит и эталонные снимки с первого дубля.</p>
+                <div class="card-specs-chips">
+                  <span class="spec-pill">6.8" Super Actua</span><span class="spec-pill">Tensor G6</span><span class="spec-pill">5x зум + AI</span><span class="spec-pill">5115 мАч</span>
+                </div>
+                <div class="card-promo-perk">Товар недели • Облачный бонус + штатив-трипод в подарок для ночной съёмки</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="card-price-box js-open-modal" data-id="pixel-11-pro-xl"><span class="card-old-price">121 990 ₽ • выгода 12 000 ₽</span><span class="card-price">109 990 ₽</span></div>
+              <div class="card-actions"><button type="button" class="btn btn--outline-light btn--sm js-open-modal" data-id="pixel-11-pro-xl">Подробнее</button><button type="button" class="btn btn--primary btn--sm js-add-cart" data-id="pixel-11-pro-xl">В корзину 🛒</button></div>
+            </div>
+          </article>
+
+          <!-- 5. Xiaomi 17 Ultra -->
+          <article class="phone-card phone-card--wide phone-card--xiaomi">
+            <div class="card-top-bar">
+              <span class="promo-badge promo-badge--studio">🎞️ Мобильная фотостудия</span>
+              <div class="card-icon-actions">
+                <button type="button" class="mini-action-btn js-toggle-compare" data-id="xiaomi-17-ultra" title="Сравнить">⚔️</button>
+                <button type="button" class="mini-action-btn js-toggle-fav" data-id="xiaomi-17-ultra" title="В избранное">🤍</button>
+              </div>
+            </div>
+            <div class="card-body-split">
+              <div class="card-media js-open-modal" data-id="xiaomi-17-ultra">
+                <div class="media-slot">
+                  <svg class="device-svg-fallback" viewBox="0 0 180 220" xmlns="http://www.w3.org/2000/svg"><rect x="24" y="14" width="112" height="192" rx="22" fill="#1D4D4A" stroke="rgba(255,255,255,0.28)" stroke-width="2"/><circle cx="80" cy="64" r="34" fill="#0E1416" stroke="#00F5D4" stroke-width="2.2"/><circle cx="80" cy="64" r="24" fill="#161D22"/></svg>
+                  <img class="device-photo" src="https://i02.appmifile.com/453_operator_sg/07/02/2026/4a46977e59ecd24fd3dc96de5a681a8a.png" alt="Xiaomi 17 Ultra" referrerpolicy="no-referrer" onload="this.classList.add('is-loaded');this.previousElementSibling.classList.add('is-hidden');" onerror="this.remove();" />
+                </div>
+              </div>
+              <div class="card-info">
+                <span class="card-tag-label">✦ Карманный монстр</span>
+                <h3 class="card-title">Xiaomi 17 Ultra</h3>
+                <div class="card-brand-meta">Xiaomi • 16/512 ГБ • Звёздный зелёный</div>
+                <p class="card-desc">Дюймовый сенсор Leica Light Fusion, 200 МП перископ с непрерывным оптическим зумом 75–100 мм и батарея 6000 мАч.</p>
+                <div class="card-specs-chips">
+                  <span class="spec-pill">Leica 1" + 200 МП</span><span class="spec-pill">16/512 ГБ</span><span class="spec-pill">6000 мАч • 90 Вт</span><span class="spec-pill">6.9" OLED</span>
+                </div>
+                <div class="card-promo-perk">Ограниченное предложение • Скидка 15 000 ₽ + купон на фоторучку Photography Kit</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="card-price-box js-open-modal" data-id="xiaomi-17-ultra"><span class="card-old-price">134 990 ₽ • выгода 15 000 ₽</span><span class="card-price">119 990 ₽</span></div>
+              <div class="card-actions"><button type="button" class="btn btn--outline-light btn--sm js-open-modal" data-id="xiaomi-17-ultra">Подробнее</button><button type="button" class="btn btn--primary btn--sm js-add-cart" data-id="xiaomi-17-ultra">В корзину 🛒</button></div>
+            </div>
+          </article>
+
+          <!-- 6. OnePlus 15 -->
+          <article class="phone-card phone-card--wide phone-card--oneplus">
+            <div class="card-top-bar">
+              <span class="promo-badge promo-badge--turbo">🔥 Турбо-режим</span>
+              <div class="card-icon-actions">
+                <button type="button" class="mini-action-btn js-toggle-compare" data-id="oneplus-15" title="Сравнить">⚔️</button>
+                <button type="button" class="mini-action-btn js-toggle-fav" data-id="oneplus-15" title="В избранное">🤍</button>
+              </div>
+            </div>
+            <div class="card-body-split">
+              <div class="card-media js-open-modal" data-id="oneplus-15">
+                <div class="media-slot">
+                  <svg class="device-svg-fallback" viewBox="0 0 180 220" xmlns="http://www.w3.org/2000/svg"><rect x="24" y="14" width="112" height="192" rx="22" fill="#B8A895" stroke="rgba(255,255,255,0.28)" stroke-width="2"/><rect x="32" y="28" width="46" height="46" rx="14" fill="#2A2622" stroke="#FF6B00" stroke-width="1.5"/></svg>
+                  <img class="device-photo" src="https://www.oneplus.com/content/dam/oneplus/2025/product-station/15/spec/OnePlus15-sand-1080x1080.png" alt="OnePlus 15" referrerpolicy="no-referrer" onload="this.classList.add('is-loaded');this.previousElementSibling.classList.add('is-hidden');" onerror="this.remove();" />
+                </div>
+              </div>
+              <div class="card-info">
+                <span class="card-tag-label">✦ Технологический зверь</span>
+                <h3 class="card-title">OnePlus 15</h3>
+                <div class="card-brand-meta">OnePlus • 16/512 ГБ • Sand Storm</div>
+                <p class="card-desc">Экстремальная батарея 7300 мАч, супербыстрый экран 165 Гц для игр, 120 Вт зарядка и флагманский Snapdragon 8 Elite Gen 5.</p>
+                <div class="card-specs-chips">
+                  <span class="spec-pill">165 Гц AMOLED</span><span class="spec-pill">7300 мАч • 120 Вт</span><span class="spec-pill">16/512 ГБ</span><span class="spec-pill">IP69K</span>
+                </div>
+                <div class="card-promo-perk">Выгодное предложение • Скидка 10 000 ₽ + игровой триггер в подарок</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="card-price-box js-open-modal" data-id="oneplus-15"><span class="card-old-price">94 990 ₽ • выгода 10 000 ₽</span><span class="card-price">84 990 ₽</span></div>
+              <div class="card-actions"><button type="button" class="btn btn--outline-light btn--sm js-open-modal" data-id="oneplus-15">Подробнее</button><button type="button" class="btn btn--primary btn--sm js-add-cart" data-id="oneplus-15">В корзину 🛒</button></div>
+            </div>
+          </article>
+
+          <!-- 7. Motorola Razr Ultra (2026) -->
+          <article class="phone-card phone-card--tall phone-card--razr">
+            <div class="card-top-bar">
+              <span class="promo-badge promo-badge--flip">🦋 Сложи и удиви</span>
+              <div class="card-icon-actions">
+                <button type="button" class="mini-action-btn js-toggle-compare" data-id="motorola-razr-ultra-2026" title="Сравнить">⚔️</button>
+                <button type="button" class="mini-action-btn js-toggle-fav" data-id="motorola-razr-ultra-2026" title="В избранное">🤍</button>
+              </div>
+            </div>
+            <div class="card-body-split">
+              <div class="card-media js-open-modal" data-id="motorola-razr-ultra-2026">
+                <div class="media-slot">
+                  <svg class="device-svg-fallback" viewBox="0 0 180 220" xmlns="http://www.w3.org/2000/svg"><rect x="30" y="18" width="120" height="178" rx="22" fill="#1F4B7A" stroke="rgba(255,255,255,0.28)" stroke-width="2"/><rect x="36" y="24" width="108" height="92" rx="16" fill="#0A101C" stroke="#38BDF8" stroke-width="1.8"/><circle cx="58" cy="48" r="10" fill="#182235" stroke="#7DD3FC" stroke-width="2"/><circle cx="86" cy="48" r="10" fill="#182235" stroke="#7DD3FC" stroke-width="2"/></svg>
+                  <img class="device-photo" src="https://p1-ofp.static.pub//fes/cms/2026/06/16/wp1v3i68sz7ajnjc0sxnoq7brpmw46997186.png" alt="Motorola Razr Ultra (2026)" referrerpolicy="no-referrer" onload="this.classList.add('is-loaded');this.previousElementSibling.classList.add('is-hidden');" onerror="this.remove();" />
+                </div>
+              </div>
+              <div class="card-info">
+                <span class="card-tag-label">✦ Красавчик недели</span>
+                <h3 class="card-title">Motorola Razr Ultra (2026)</h3>
+                <div class="card-brand-meta">Motorola • 16/512 ГБ • PANTONE Orient Blue</div>
+                <p class="card-desc">Складной шедевр с огромным 4" внешним дисплеем, 7" внутренним 165 Гц pOLED и чипом Snapdragon 8 Elite.</p>
+                <div class="card-specs-chips">
+                  <span class="spec-pill">Складной 7.0" + 4.0"</span><span class="spec-pill">165 Гц</span><span class="spec-pill">16/512 ГБ</span><span class="spec-pill">5000 мАч</span>
+                </div>
+                <div class="card-promo-perk">Красавчик недели • Скидка 12 000 ₽ + дизайнерский ремешок-кроссбоди</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="card-price-box js-open-modal" data-id="motorola-razr-ultra-2026"><span class="card-old-price">124 990 ₽ • выгода 12 000 ₽</span><span class="card-price">112 990 ₽</span></div>
+              <div class="card-actions"><button type="button" class="btn btn--outline-light btn--sm js-open-modal" data-id="motorola-razr-ultra-2026">Подробнее</button><button type="button" class="btn btn--primary btn--sm js-add-cart" data-id="motorola-razr-ultra-2026">В корзину 🛒</button></div>
+            </div>
+          </article>
+
+          <!-- 8. Google Pixel 10a -->
+          <article class="phone-card phone-card--tall phone-card--pixel-a">
+            <div class="card-top-bar">
+              <span class="promo-badge promo-badge--smart">💜 Умная покупка</span>
+              <div class="card-icon-actions">
+                <button type="button" class="mini-action-btn js-toggle-compare" data-id="pixel-10a" title="Сравнить">⚔️</button>
+                <button type="button" class="mini-action-btn js-toggle-fav" data-id="pixel-10a" title="В избранное">🤍</button>
+              </div>
+            </div>
+            <div class="card-body-split">
+              <div class="card-media js-open-modal" data-id="pixel-10a">
+                <div class="media-slot">
+                  <svg class="device-svg-fallback" viewBox="0 0 180 220" xmlns="http://www.w3.org/2000/svg"><rect x="24" y="14" width="112" height="192" rx="22" fill="#B6A6E8" stroke="rgba(255,255,255,0.28)" stroke-width="2"/><rect x="30" y="34" width="64" height="24" rx="12" fill="#2A2342"/></svg>
+                  <img class="device-photo" src="https://cdn.sp-selfservice.com/ml/220926-f-21656489-fde5-4e1c-8a96-14e4e5a13822.png?width=200&height=300" alt="Google Pixel 10a" referrerpolicy="no-referrer" onload="this.classList.add('is-loaded');this.previousElementSibling.classList.add('is-hidden');" onerror="this.remove();" />
+                </div>
+              </div>
+              <div class="card-info">
+                <span class="card-tag-label">✦ Маленький, но умный</span>
+                <h3 class="card-title">Google Pixel 10a</h3>
+                <div class="card-brand-meta">Google • 8/128 ГБ • Лавандовый</div>
+                <p class="card-desc">Компактный 6.3" Actua pOLED 120 Гц, фирменная камера Google 48 МП с OIS, защита IP68 и 7 лет обновлений.</p>
+                <div class="card-specs-chips">
+                  <span class="spec-pill">6.3" 120 Гц</span><span class="spec-pill">5100 мАч</span><span class="spec-pill">IP68</span><span class="spec-pill">48 МП OIS</span>
+                </div>
+                <div class="card-promo-perk">Выбор покупателей • Скидка 7 000 ₽ + фирменный адаптер USB-C в подарок</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="card-price-box js-open-modal" data-id="pixel-10a"><span class="card-old-price">52 990 ₽ • выгода 7 000 ₽</span><span class="card-price">45 990 ₽</span></div>
+              <div class="card-actions"><button type="button" class="btn btn--outline-light btn--sm js-open-modal" data-id="pixel-10a">Подробнее</button><button type="button" class="btn btn--primary btn--sm js-add-cart" data-id="pixel-10a">В корзину 🛒</button></div>
+            </div>
+          </article>
+        </div>
+        <div class="empty-state" id="emptyState" hidden>
+          <div class="empty-emoji">🛸</div>
+          <h3>Упс! По таким параметрам смартфоны улетели в другую галактику</h3>
+          <p>Попробуй ослабить фильтры или сбросить подборку.</p>
+          <button type="button" class="btn btn--primary" id="emptyResetBtn">Показать все 8 смартфонов</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- БЛОК 5. ПОДБОР ПО НАСТРОЕНИЮ -->
+    <section class="mood-section" id="mood-picker">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">🎭 НАВИГАЦИЯ ПО ВАЙБУ</span>
+          <h2 class="section-title">Подбор по настроению</h2>
+          <p class="section-desc">Забудь про сухие таблицы — просто скажи, чего хочет твоя душа прямо сейчас!</p>
+        </div>
+
+        <div class="mood-tabs" id="moodTabs" role="tablist" aria-label="Сценарии настроения">
+          <button type="button" class="mood-tab is-active" data-mood="photo" role="tab" aria-selected="true">
+            <span>📸</span> Хочу лучшие фотографии
+          </button>
+          <button type="button" class="mood-tab" data-mood="power" role="tab" aria-selected="false">
+            <span>🚀</span> Хочу мощность
+          </button>
+          <button type="button" class="mood-tab" data-mood="battery" role="tab" aria-selected="false">
+            <span>🔋</span> Хочу долго без розетки
+          </button>
+          <button type="button" class="mood-tab" data-mood="premium" role="tab" aria-selected="false">
+            <span>👑</span> Хочу премиум
+          </button>
+          <button type="button" class="mood-tab" data-mood="design" role="tab" aria-selected="false">
+            <span>🦋</span> Хочу необычный дизайн
+          </button>
+          <button type="button" class="mood-tab" data-mood="value" role="tab" aria-selected="false">
+            <span>💸</span> Хочу выгодную покупку
+          </button>
+        </div>
+
+        <div class="mood-results" id="moodResults" role="tabpanel"></div>
+      </div>
+    </section>
+
+    <!-- БЛОК 6. ИНТЕРАКТИВНОЕ СРАВНЕНИЕ СМАРТФОНОВ -->
+    <section class="compare-section" id="compare">
+      <div class="container">
+        <div class="section-head section-head--row">
+          <div>
+            <span class="section-kicker">🔬 ЛАБОРАТОРИЯ HYPERPOCKET</span>
+            <h2 class="section-title">Сравнение смартфонов без иллюзий</h2>
+            <p class="section-desc">
+              Выбери от 2 до 4 моделей и сравни подтверждённые характеристики лицом к лицу.
+            </p>
+          </div>
+          <div class="compare-controls">
+            <label class="toggle-diff">
+              <input type="checkbox" id="diffOnlyToggle" />
+              <span>Подсветить отличия</span>
+            </label>
+            <button type="button" class="btn btn--ghost btn--sm" id="resetCompareBtn">Сбросить набор</button>
+          </div>
+        </div>
+
+        <div class="compare-picker-bar" id="comparePickerBar"></div>
+
+        <div class="compare-table-wrap">
+          <table class="compare-table" id="compareTable"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- БЛОК 7. КОМПЛЕКТНЫЕ ПРЕДЛОЖЕНИЯ -->
+    <section class="bundles-section" id="bundles">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">📦 КОМБО-УДАРЫ</span>
+          <h2 class="section-title">Комплектные предложения</h2>
+          <p class="section-desc">
+            Берёшь вместе — экономишь круче и сразу получаешь готовый к приключениям сет!
+          </p>
+        </div>
+
+        <div class="bundles-grid" id="bundlesGrid"></div>
+      </div>
+    </section>
+
+    <!-- БЛОК 8. ФИНАЛЬНЫЙ РЕКЛАМНЫЙ БЛОК -->
+    <section class="finale-section">
+      <div class="container">
+        <div class="finale-box">
+          <div class="finale-stickers" aria-hidden="true">
+            <span class="sticker sticker--lime">⚡ WOW</span>
+            <span class="sticker sticker--cyan">🛸 2026</span>
+          </div>
+          <h2 class="finale-title">Ну что, какой будет твоим?</h2>
+          <p class="finale-desc">
+            Мир слишком большой для маленького экрана — пора зарядить свою реальность!
+            Не можешь решиться? Позволь космической рулетке выбрать смартфон за тебя.
+          </p>
+          <div class="finale-actions">
+            <button type="button" class="btn btn--primary btn--xl" id="rouletteBtn">
+              Крутить рулетку удачи 🎲
+            </button>
+            <a href="#catalog" class="btn btn--ghost btn--xl">
+              Вернуться к витрине ↑
+            </a>
+          </div>
+          <div class="roulette-result" id="rouletteResult" hidden></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="brand-logo">
+          <span class="logo-bolt">⚡</span>
+          <span class="logo-text">HYPER<span>POCKET</span></span>
+        </div>
+        <p class="footer-note">
+          Демонстрационная витрина смартфонов. Все цены, скидки и подарочные акции носят демонстрационный характер.
+          Характеристики сверены с официальными спецификациями производителей.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="#spotlight">Королевский выбор</a>
+        <a href="#battle">Флагманская битва</a>
+        <a href="#catalog">Все 8 моделей</a>
+        <a href="#compare">Сравнение</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="productModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-window">
+      <button type="button" class="modal-close" id="closeProductModal" aria-label="Закрыть карточку">✕</button>
+      <div class="modal-body" id="productModalBody"></div>
+    </div>
+  </div>
+
+  <aside class="drawer" id="cartDrawer" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle">
+    <div class="drawer-backdrop" data-close-drawer="cartDrawer"></div>
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <h2 id="cartDrawerTitle">🛒 Твой космический заказ</h2>
+        <button type="button" class="drawer-close" data-close-drawer="cartDrawer" aria-label="Закрыть корзину">✕</button>
+      </div>
+      <div class="drawer-content" id="cartItems"></div>
+      <div class="drawer-footer" id="cartFooter">
+        <div class="promo-input-row">
+          <input type="text" id="promoCodeInput" placeholder="Промокод (попробуй COSMOS)" aria-label="Промокод" />
+          <button type="button" class="btn btn--outline-light btn--sm" id="applyPromoBtn">Применить</button>
+        </div>
+        <div class="cart-summary" id="cartSummary"></div>
+        <button type="button" class="btn btn--primary btn--block" id="checkoutBtn">
+          Оформить демо-заказ 🚀
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <aside class="drawer" id="favDrawer" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="favDrawerTitle">
+    <div class="drawer-backdrop" data-close-drawer="favDrawer"></div>
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <h2 id="favDrawerTitle">💖 Избранные красавчики</h2>
+        <button type="button" class="drawer-close" data-close-drawer="favDrawer" aria-label="Закрыть избранное">✕</button>
+      </div>
+      <div class="drawer-content" id="favItems"></div>
+    </div>
+  </aside>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    'use strict';
+
+    const PHONES = [
+      {
+        id: 'iphone-18-pro',
+        brand: 'Apple',
+        name: 'Apple iPhone 18 Pro 1Tb',
+        config: '1 ТБ • бургунди',
+        memoryShort: '1 ТБ',
+        colorName: 'бургунди',
+        colorHex: '#7A1634',
+        accentHex: '#D6285F',
+        cameraStyle: 'apple-pro',
+        price: 159990,
+        oldPrice: 179990,
+        popularity: 99,
+        featuredRank: 1,
+        cardVariant: 'phone-card--hero-1',
+        promoName: 'Королевский выбор',
+        promoBadgeClass: 'promo-badge--royal',
+        promoIcon: '👑',
+        promoPerk: 'Специальная цена + подарок: чехол MagSafe Burgundy Velvet и защитное стекло',
+        funnyLabel: 'Для тех, кто любит максимум',
+        shortDesc:
+          'Благородный оттенок бургунди, терабайт встроенной памяти, яркий 6.3" OLED-экран 120 Гц и мощь нового чипа A20 Pro.',
+        image: 'https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/iphone-18-pro.png',
+        specs: {
+          screen: '6.3" OLED, 120 Гц',
+          processor: 'Apple A20 Pro (2 нм)',
+          memory: '1 ТБ встроенной памяти (12 ГБ ОЗУ)',
+          cameras: '48 МП (переменная диафрагма) + 48 МП ультраширокая + 48 МП телефото; фронтальная 18 МП',
+          battery: 'До 36 ч видео (ёмкость в мАч производителем не раскрывается)',
+          connectivity: 'nano SIM + eSIM, 5G, Wi-Fi 7, Bluetooth 6, NFC, USB-C, UWB',
+          os: 'iOS 27 (Apple Intelligence)',
+          features: 'Цвет: бургунди • Цельный алюминиевый корпус, Ceramic Shield 2, Dynamic Island, IP68'
+        },
+        quickChips: ['6.3" OLED 120 Гц', '1 ТБ', 'nano SIM + eSIM', 'бургунди'],
+        filters: { hz144: false, bigBattery: false, esim: true, foldable: false, topCamera: true },
+        moods: {
+          photo: 'Тройная 48 МП система с переменной диафрагмой и продвинутым видео.',
+          power: 'Новейший 2-нм процессор Apple A20 Pro справляется с любыми задачами.',
+          premium: 'Редкий цвет бургунди и максимальная версия на 1 ТБ — чистая роскошь.',
+          design: 'Глубокий цвет бургунди выделяется среди однообразных чёрных гаджетов.'
+        },
+        battleNickname: 'Аристократ в бургунди'
+      },
+      {
+        id: 'galaxy-s26-ultra',
+        brand: 'Samsung',
+        name: 'Samsung Galaxy S26 Ultra 12/256Gb',
+        config: '12/256 ГБ • чёрный',
+        memoryShort: '12/256 ГБ',
+        colorName: 'чёрный',
+        colorHex: '#1B1D26',
+        accentHex: '#8B5CF6',
+        cameraStyle: 'samsung-ultra',
+        price: 124990,
+        oldPrice: 139990,
+        popularity: 97,
+        featuredRank: 2,
+        cardVariant: 'phone-card--hero-2',
+        promoName: 'Мощь без компромиссов',
+        promoBadgeClass: 'promo-badge--power',
+        promoIcon: '⚡',
+        promoPerk: 'Скидка 15 000 ₽ + бонус: быстрый адаптер 60 Вт и 5 000 бонусов на аксессуары',
+        funnyLabel: 'Технологический зверь',
+        shortDesc:
+          'Огромный 6.9" AMOLED-дисплей 120 Гц, батарея 5000 мАч, встроенный S Pen, 200 МП камера и защита экрана Privacy Display.',
+        image:
+          'https://wmstatic.global.ssl.fastly.net/ml/031126-f-af43d6c5-68fe-4b7a-a745-e995562c1ff7.png?width=320&height=320&whitespace=true',
+        specs: {
+          screen: '6.9" AMOLED (Dynamic AMOLED 2X), 120 Гц',
+          processor: 'Snapdragon 8 Elite Gen 5 for Galaxy (3 нм)',
+          memory: '12 ГБ ОЗУ / 256 ГБ накопитель',
+          cameras: '200 МП (f/1.4) + 50 МП ультраширокая + 50 МП перископ 5x + 10 МП 3x; фронтальная 12 МП',
+          battery: '5000 мАч',
+          connectivity: '2 nano SIM + 2 eSIM, 5G, Wi-Fi 7, Bluetooth 6.0, NFC, UWB, USB-C',
+          os: 'Android 16 (One UI 8.5 + Galaxy AI)',
+          features: 'Цвет: чёрный • Встроенный S Pen, встроенный Privacy Display, Gorilla Armor 2, IP68'
+        },
+        quickChips: ['6.9" AMOLED 120 Гц', '5000 мАч', '2 nano SIM + 2 eSIM', 'чёрный'],
+        filters: { hz144: false, bigBattery: false, esim: true, foldable: false, topCamera: true },
+        moods: {
+          photo: 'Главная камера 200 МП с диафрагмой f/1.4 и двойной зум 3x + 5x.',
+          power: 'Разогнанный Snapdragon 8 Elite Gen 5 for Galaxy и стилус S Pen для профи.',
+          premium: 'Абсолютный флагман с Privacy Display — экран видите только вы.'
+        },
+        battleNickname: 'Генерал со стилусом'
+      },
+      {
+        id: 'tecno-camon-50',
+        brand: 'TECNO',
+        name: 'TECNO Camon 50 12/256Gb',
+        config: '12/256 ГБ • чёрный',
+        memoryShort: '12/256 ГБ',
+        colorName: 'чёрный',
+        colorHex: '#181A20',
+        accentHex: '#C8FF00',
+        cameraStyle: 'tecno-camon',
+        price: 36990,
+        oldPrice: 43990,
+        popularity: 93,
+        featuredRank: 3,
+        cardVariant: 'phone-card--hero-3',
+        promoName: 'Максимум возможностей',
+        promoBadgeClass: 'promo-badge--max',
+        promoIcon: '🔋',
+        promoPerk: 'Специальная цена + комплект аксессуаров: защитное стекло, чехол и кабель 45 Вт',
+        funnyLabel: 'Заряда хватит на приключения',
+        shortDesc:
+          'Ультраплавный 6.78" AMOLED 144 Гц, мощнейшая батарея 6500 мАч, сенсор Sony LYTIA 700C и защита вплоть до IP69K.',
+        image: 'https://d13pvy8xd75yde.cloudfront.net/camon/CN5-%E6%9C%88%E5%BD%B1%E9%BB%91.png',
+        specs: {
+          screen: '6.78" AMOLED, 144 Гц',
+          processor: 'MediaTek Helio G200 Ultimate (6 нм)',
+          memory: '12 ГБ ОЗУ / 256 ГБ накопитель',
+          cameras: '50 МП Sony LYTIA 700C (OIS) + 8 МП ультраширокая; фронтальная 32 МП',
+          battery: '6500 мАч, быстрая зарядка 45 Вт',
+          connectivity: '2 nano SIM, 4G LTE, Wi-Fi, Bluetooth, NFC, USB-C',
+          os: 'Android 16 (HiOS 16)',
+          features: 'Цвет: чёрный • Защита IP68/IP69/IP69K, экран 144 Гц, комплект аксессуаров в подарок'
+        },
+        quickChips: ['6.78" AMOLED 144 Гц', '6500 мАч', '2 nano SIM', 'чёрный'],
+        filters: { hz144: true, bigBattery: true, esim: false, foldable: false, topCamera: false },
+        moods: {
+          battery: 'Батарея на 6500 мАч легко выдержит марафон сериалов, карт и поездок.',
+          value: '12/256 ГБ, AMOLED 144 Гц и 6500 мАч с комплектом аксессуаров по суперцене!'
+        },
+        battleNickname: 'Выносливый чемпион'
+      },
+      {
+        id: 'pixel-11-pro-xl',
+        brand: 'Google',
+        name: 'Google Pixel 11 Pro XL',
+        config: '12/256 ГБ • Оливковый',
+        memoryShort: '12/256 ГБ',
+        colorName: 'Olive (Оливковый)',
+        colorHex: '#6E7755',
+        accentHex: '#A3E635',
+        cameraStyle: 'pixel-visor',
+        price: 109990,
+        oldPrice: 121990,
+        popularity: 92,
+        featuredRank: 4,
+        cardVariant: 'phone-card--tall phone-card--pixel-xl',
+        promoName: 'Фотоохотник',
+        promoBadgeClass: 'promo-badge--photo',
+        promoIcon: '📸',
+        promoPerk: 'Товар недели • Облачный бонус + штатив-трипод в подарок для ночной съёмки',
+        funnyLabel: 'Фото — просто космос',
+        shortDesc:
+          'Искусственный интеллект Google Tensor G6, экран Super Actua 6.8" до 3600 нит и эталонные снимки с первого дубля.',
+        image: 'https://www.devicespecifications.com/images/model/229d680b/320/main.jpg',
+        specs: {
+          screen: '6.8" LTPO OLED (Super Actua), 1–120 Гц, до 3600 нит',
+          processor: 'Google Tensor G6 (3 нм)',
+          memory: '12 ГБ LPDDR5X / 256 ГБ UFS 4.0',
+          cameras: '50 МП (OIS) + 48 МП ультраширокая + 48 МП перископ 5x; фронтальная 42 МП',
+          battery: '5115 мАч, 45 Вт проводная + Qi2.2 (25 Вт)',
+          connectivity: 'nano SIM + eSIM, 5G, Wi-Fi 7, Bluetooth 6.0, NFC, USB-C 3.2',
+          os: 'Android 17 (Google AI / Gemini)',
+          features: 'Съёмка видео до 8K, магия обработки AI-фото, Gorilla Glass Victus 2, IP68'
+        },
+        quickChips: ['6.8" Super Actua', 'Tensor G6', '5x зум + AI', '5115 мАч'],
+        filters: { hz144: false, bigBattery: false, esim: true, foldable: false, topCamera: true },
+        moods: {
+          photo: 'Магия вычислительной фотографии Google, фронталка 42 МП и 5x перископ.',
+          premium: 'Чистый Android 17, 3600 нит яркости и утончённый оливковый оттенок.'
+        }
+      },
+      {
+        id: 'xiaomi-17-ultra',
+        brand: 'Xiaomi',
+        name: 'Xiaomi 17 Ultra',
+        config: '16/512 ГБ • Звёздный зелёный',
+        memoryShort: '16/512 ГБ',
+        colorName: 'Starlit Green',
+        colorHex: '#1D4D4A',
+        accentHex: '#00F5D4',
+        cameraStyle: 'xiaomi-leica',
+        price: 119990,
+        oldPrice: 134990,
+        popularity: 95,
+        featuredRank: 5,
+        cardVariant: 'phone-card--wide phone-card--xiaomi',
+        promoName: 'Мобильная фотостудия',
+        promoBadgeClass: 'promo-badge--studio',
+        promoIcon: '🎞️',
+        promoPerk: 'Ограниченное предложение • Скидка 15 000 ₽ + купон на фоторучку Photography Kit',
+        funnyLabel: 'Карманный монстр',
+        shortDesc:
+          'Дюймовый сенсор Leica Light Fusion, 200 МП перископ с непрерывным оптическим зумом 75–100 мм и батарея 6000 мАч.',
+        image: 'https://i02.appmifile.com/453_operator_sg/07/02/2026/4a46977e59ecd24fd3dc96de5a681a8a.png',
+        specs: {
+          screen: '6.9" LTPO HyperRGB OLED, 120 Гц, 3500 нит',
+          processor: 'Qualcomm Snapdragon 8 Elite Gen 5 (3 нм)',
+          memory: '16 ГБ LPDDR5X / 512 ГБ UFS 4.1',
+          cameras: 'Leica: 50 МП 1" Light Fusion 1050L + 200 МП перископ 75–100 мм + 50 МП ультраширокая; фронтальная 50 МП',
+          battery: '6000 мАч, 90 Вт HyperCharge + 50 Вт беспроводная',
+          connectivity: '2 nano SIM + eSIM (до 2 активных), 5G, Wi-Fi 7, NFC, USB-C',
+          os: 'Android 16 (HyperOS 3)',
+          features: 'Непрерывный оптический зум Leica 75–100 мм, 16/512 ГБ, IP68/IP69'
+        },
+        quickChips: ['Leica 1" + 200 МП', '16/512 ГБ', '6000 мАч • 90 Вт', '6.9" OLED'],
+        filters: { hz144: false, bigBattery: true, esim: true, foldable: false, topCamera: true },
+        moods: {
+          photo: 'Настоящая оптика Leica, дюймовый сенсор и 200 МП непрерывный оптический зум.',
+          power: '16 ГБ LPDDR5X + Snapdragon 8 Elite Gen 5 — запас мощности на годы вперёд.',
+          battery: '6000 мАч и 90 Вт зарядка: заряжается быстрее, чем ты пьёшь утренний кофе.',
+          premium: 'Статус главного камерофона года в редком цвете Starlit Green.'
+        },
+        battleNickname: 'Линзовый терминатор'
+      },
+      {
+        id: 'oneplus-15',
+        brand: 'OnePlus',
+        name: 'OnePlus 15',
+        config: '16/512 ГБ • Sand Storm',
+        memoryShort: '16/512 ГБ',
+        colorName: 'Sand Storm (Песчаный)',
+        colorHex: '#B8A895',
+        accentHex: '#FF6B00',
+        cameraStyle: 'oneplus-square',
+        price: 84990,
+        oldPrice: 94990,
+        popularity: 91,
+        featuredRank: 6,
+        cardVariant: 'phone-card--wide phone-card--oneplus',
+        promoName: 'Турбо-режим',
+        promoBadgeClass: 'promo-badge--turbo',
+        promoIcon: '🔥',
+        promoPerk: 'Выгодное предложение • Скидка 10 000 ₽ + игровой триггер в подарок',
+        funnyLabel: 'Технологический зверь',
+        shortDesc:
+          'Экстремальная батарея 7300 мАч, супербыстрый экран 165 Гц для игр, 120 Вт зарядка и флагманский Snapdragon 8 Elite Gen 5.',
+        image: 'https://www.oneplus.com/content/dam/oneplus/2025/product-station/15/spec/OnePlus15-sand-1080x1080.png',
+        specs: {
+          screen: '6.78" LTPO AMOLED, 1–165 Гц, 1.5K, Dolby Vision',
+          processor: 'Qualcomm Snapdragon 8 Elite Gen 5 (3 нм)',
+          memory: '16 ГБ LPDDR5X / 512 ГБ UFS 4.1',
+          cameras: 'Тройная 50 МП (основная OIS + телефото 3.5x OIS + ультраширокая); фронтальная 32 МП',
+          battery: '7300 мАч (кремний-углеродная), 120 Вт проводная + 50 Вт беспроводная',
+          connectivity: 'Dual SIM, 5G, Wi-Fi 7, Bluetooth 6.0, NFC, USB-C',
+          os: 'OxygenOS 16 (Android 16)',
+          features: 'Рекордная батарея 7300 мАч, игровой экран 165 Гц, защита IP68/IP69K'
+        },
+        quickChips: ['165 Гц AMOLED', '7300 мАч • 120 Вт', '16/512 ГБ', 'IP69K'],
+        filters: { hz144: true, bigBattery: true, esim: false, foldable: false, topCamera: false },
+        moods: {
+          power: 'Дисплей 165 Гц, 16 ГБ ОЗУ и Snapdragon 8 Elite Gen 5 — мечта геймера!',
+          battery: 'Гигантские 7300 мАч + 120 Вт зарядка. Розетки скучают без него.',
+          design: 'Фактурный корпус Sand Storm выглядит свежо и не собирает отпечатки.',
+          value: 'Флагманская производительность 16/512 ГБ заметно дешевле конкурентов.'
+        }
+      },
+      {
+        id: 'motorola-razr-ultra-2026',
+        brand: 'Motorola',
+        name: 'Motorola Razr Ultra (2026)',
+        config: '16/512 ГБ • PANTONE Orient Blue',
+        memoryShort: '16/512 ГБ',
+        colorName: 'PANTONE Orient Blue',
+        colorHex: '#1F4B7A',
+        accentHex: '#38BDF8',
+        cameraStyle: 'razr-flip',
+        price: 112990,
+        oldPrice: 124990,
+        popularity: 89,
+        featuredRank: 7,
+        cardVariant: 'phone-card--tall phone-card--razr',
+        promoName: 'Сложи и удиви',
+        promoBadgeClass: 'promo-badge--flip',
+        promoIcon: '🦋',
+        promoPerk: 'Красавчик недели • Скидка 12 000 ₽ + дизайнерский ремешок-кроссбоди',
+        funnyLabel: 'Красавчик недели',
+        shortDesc:
+          'Складной шедевр с огромным 4" внешним дисплеем, 7" внутренним 165 Гц pOLED и чипом Snapdragon 8 Elite.',
+        image: 'https://p1-ofp.static.pub//fes/cms/2026/06/16/wp1v3i68sz7ajnjc0sxnoq7brpmw46997186.png',
+        specs: {
+          screen: 'Внутренний 7.0" Extreme AMOLED 165 Гц (5000 нит) + внешний 4.0" LTPO AMOLED 165 Гц',
+          processor: 'Qualcomm Snapdragon 8 Elite (3 нм)',
+          memory: '16 ГБ LPDDR5X / 512 ГБ',
+          cameras: '50 МП (сенсор LOFIC, OIS) + 50 МП ультраширокая/макро; фронтальная 50 МП',
+          battery: '5000 мАч, 68 Вт TurboPower + 30 Вт беспроводная',
+          connectivity: 'nano SIM + eSIM, 5G, Wi-Fi 7, Bluetooth 5.4, NFC, USB-C',
+          os: 'Android 16',
+          features: 'Складной форм-фактор (199 г, 7.19 мм в раскрытом виде), защита IP48, цвет PANTONE'
+        },
+        quickChips: ['Складной 7.0" + 4.0"', '165 Гц', '16/512 ГБ', '5000 мАч'],
+        filters: { hz144: true, bigBattery: false, esim: true, foldable: true, topCamera: false },
+        moods: {
+          design: 'Раскладушка PANTONE Orient Blue с 4" внешним экраном притягивает все взгляды.'
+        }
+      },
+      {
+        id: 'pixel-10a',
+        brand: 'Google',
+        name: 'Google Pixel 10a',
+        config: '8/128 ГБ • Лавандовый',
+        memoryShort: '8/128 ГБ',
+        colorName: 'Lavender (Лавандовый)',
+        colorHex: '#B6A6E8',
+        accentHex: '#C084FC',
+        cameraStyle: 'pixel-a',
+        price: 45990,
+        oldPrice: 52990,
+        popularity: 90,
+        featuredRank: 8,
+        cardVariant: 'phone-card--tall phone-card--pixel-a',
+        promoName: 'Умная покупка',
+        promoBadgeClass: 'promo-badge--smart',
+        promoIcon: '💜',
+        promoPerk: 'Выбор покупателей • Скидка 7 000 ₽ + фирменный адаптер USB-C в подарок',
+        funnyLabel: 'Маленький, но умный',
+        shortDesc:
+          'Компактный 6.3" Actua pOLED 120 Гц, фирменная камера Google 48 МП с OIS, защита IP68 и 7 лет обновлений.',
+        image: 'https://cdn.sp-selfservice.com/ml/220926-f-21656489-fde5-4e1c-8a96-14e4e5a13822.png?width=200&height=300',
+        specs: {
+          screen: '6.3" Actua pOLED, 60–120 Гц, до 3000 нит, Gorilla Glass 7i',
+          processor: 'Google Tensor G4 + чип безопасности Titan M2',
+          memory: '8 ГБ LPDDR5X / 128 ГБ UFS 3.1',
+          cameras: '48 МП (f/1.7, OIS) + 13 МП ультраширокая 120°; фронтальная 13 МП',
+          battery: '5100 мАч, быстрая проводная + беспроводная зарядка Qi',
+          connectivity: 'nano SIM + eSIM, 5G, Wi-Fi 6E, Bluetooth 6.0, NFC, USB-C',
+          os: 'Android 16 (обновляется до Android 17, 7 лет поддержки)',
+          features: 'Лёгкий корпус 183 г, защита IP68, встроенный VPN от Google'
+        },
+        quickChips: ['6.3" 120 Гц', '5100 мАч', 'IP68', '48 МП OIS'],
+        filters: { hz144: false, bigBattery: false, esim: true, foldable: false, topCamera: false },
+        moods: {
+          value: 'Идеальный баланс цены, фирменной камеры Google, IP68 и 7 лет обновлений.'
+        }
+      }
+    ];
+
+    const BUNDLES = [
+      {
+        id: 'bundle-audio',
+        badge: '🎧 Смартфон + наушники',
+        title: 'Королевский звук: Apple iPhone 18 Pro 1Tb + TWS-наушники',
+        desc: 'Топовый Apple iPhone 18 Pro 1Tb (бургунди) в паре с флагманскими шумоподавляющими наушниками.',
+        phoneId: 'iphone-18-pro',
+        emoji: '🎧',
+        price: 169990,
+        saveText: 'Выгода комплекта 15 000 ₽'
+      },
+      {
+        id: 'bundle-armor',
+        badge: '🛡️ Смартфон + защитное стекло',
+        title: 'Броня титана: Samsung Galaxy S26 Ultra + Сапфировое стекло',
+        desc: 'Флагманский Samsung Galaxy S26 Ultra 12/256Gb с олеофобным стеклом 9H и бесплатной установкой.',
+        phoneId: 'galaxy-s26-ultra',
+        emoji: '🛡️',
+        price: 125990,
+        saveText: 'Выгода комплекта 3 500 ₽'
+      },
+      {
+        id: 'bundle-case',
+        badge: '🎨 Смартфон + чехол',
+        title: 'Лавандовый стиль: Google Pixel 10a + Матовый кейс',
+        desc: 'Компактный Pixel 10a и бархатный защитный чехол точно в оттенок Lavender.',
+        phoneId: 'pixel-10a',
+        emoji: '🎨',
+        price: 46990,
+        saveText: 'Чехол за полцены в комплекте'
+      },
+      {
+        id: 'bundle-travel',
+        badge: '✈️ Комплект для путешествий',
+        title: 'Номад-сет: TECNO Camon 50 (6500 мАч) + Пауэрбанк 20 000 мАч + Холдер',
+        desc: 'Неубиваемая автономность в дороге: смартфон с IP69K, внешний аккумулятор и тревел-органайзер.',
+        phoneId: 'tecno-camon-50',
+        emoji: '✈️',
+        price: 39990,
+        saveText: 'Выгода комплекта 5 200 ₽'
+      }
+    ];
+
+    const COMPARE_PARAMS = [
+      { key: 'screen', label: 'Экран' },
+      { key: 'processor', label: 'Процессор' },
+      { key: 'memory', label: 'Память' },
+      { key: 'cameras', label: 'Камеры' },
+      { key: 'battery', label: 'Батарея' },
+      { key: 'connectivity', label: 'Подключение' },
+      { key: 'os', label: 'Операционная система' },
+      { key: 'features', label: 'Особенности' }
+    ];
+
+    const TOAST_MESSAGES = {
+      cart: [
+        'Бум! Смартфон в корзине 🚀',
+        'Отличный выбор, ценитель технологий! ⚡',
+        'Похоже, твой карман готов к обновлению ✨'
+      ],
+      favAdd: 'Этот красавчик теперь в избранном 💖',
+      favRemove: 'Убрали из избранного — ищем дальше 👀',
+      compareAdd: 'Добавлено в битву характеристик ⚔️',
+      compareRemove: 'Модель убрана из таблицы сравнения'
+    };
+
+    const state = {
+      brand: 'all',
+      priceTier: 'all',
+      maxPrice: 180000,
+      feature: 'all',
+      sort: 'featured',
+      mood: 'photo',
+      heroIndex: 0,
+      cart: loadStorage('hp_cart', []),
+      favs: loadStorage('hp_favs', []),
+      compareIds: loadStorage('hp_compare', ['iphone-18-pro', 'galaxy-s26-ultra', 'tecno-camon-50']),
+      votes: loadStorage('hp_votes', { 'iphone-18-pro': 142, 'galaxy-s26-ultra': 138, 'xiaomi-17-ultra': 129 }),
+      votedIds: loadStorage('hp_voted_ids', []),
+      promoApplied: false
+    };
+
+    function loadStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function saveStorage(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch {}
+    }
+
+    function formatPrice(num) {
+      return `${Number(num).toLocaleString('ru-RU')} ₽`;
+    }
+
+    function getPhoneById(id) {
+      return PHONES.find((p) => p.id === id);
+    }
+
+    function buildFallbackSvgString(phone) {
+      const body = phone.colorHex;
+      const accent = phone.accentHex;
+      let cameraIsland = '';
+
+      switch (phone.cameraStyle) {
+        case 'apple-pro':
+          cameraIsland = `
+            <rect x="34" y="28" width="54" height="54" rx="15" fill="#460B1D" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+            <circle cx="48" cy="42" r="9.5" fill="#101218" stroke="#9E1B42" stroke-width="2"/>
+            <circle cx="48" cy="68" r="9.5" fill="#101218" stroke="#9E1B42" stroke-width="2"/>
+            <circle cx="72" cy="55" r="9.5" fill="#101218" stroke="#9E1B42" stroke-width="2"/>
+          `;
+          break;
+        case 'samsung-ultra':
+          cameraIsland = `
+            <circle cx="44" cy="38" r="8.5" fill="#0B0C10" stroke="#71768A" stroke-width="2"/>
+            <circle cx="44" cy="60" r="8.5" fill="#0B0C10" stroke="#71768A" stroke-width="2"/>
+            <circle cx="44" cy="82" r="8.5" fill="#0B0C10" stroke="#71768A" stroke-width="2"/>
+            <circle cx="64" cy="49" r="5" fill="#161822" stroke="#71768A" stroke-width="1.5"/>
+            <rect x="148" y="65" width="7" height="120" rx="3.5" fill="#2A2D3B" stroke="${accent}" stroke-width="1"/>
+          `;
+          break;
+        case 'tecno-camon':
+          cameraIsland = `
+            <rect x="33" y="26" width="38" height="74" rx="18" fill="#0F1117" stroke="rgba(200,255,0,0.45)" stroke-width="1.5"/>
+            <circle cx="52" cy="43" r="10" fill="#1F2430" stroke="#555C70" stroke-width="2"/>
+            <circle cx="52" cy="70" r="9" fill="#1F2430" stroke="#555C70" stroke-width="2"/>
+            <circle cx="52" cy="90" r="3" fill="#C8FF00"/>
+          `;
+          break;
+        case 'pixel-visor':
+          cameraIsland = `
+            <rect x="26" y="40" width="108" height="30" rx="15" fill="#23261D" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+            <rect x="38" y="47" width="54" height="16" rx="8" fill="#0D0F0B"/>
+            <circle cx="50" cy="55" r="5.5" fill="#2C3227"/>
+            <circle cx="77" cy="55" r="5.5" fill="#2C3227"/>
+            <circle cx="114" cy="55" r="4" fill="#E8F0C8"/>
+          `;
+          break;
+        case 'xiaomi-leica':
+          cameraIsland = `
+            <circle cx="80" cy="64" r="34" fill="#0E1416" stroke="${accent}" stroke-width="2.2"/>
+            <circle cx="80" cy="64" r="26" fill="#161D22" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+            <circle cx="68" cy="54" r="7" fill="#050708"/>
+            <circle cx="92" cy="54" r="7" fill="#050708"/>
+            <circle cx="80" cy="76" r="8" fill="#050708"/>
+            <text x="80" y="66" text-anchor="middle" fill="#FF3B5C" font-size="6" font-weight="bold" font-family="sans-serif">LEICA</text>
+          `;
+          break;
+        case 'oneplus-square':
+          cameraIsland = `
+            <rect x="32" y="28" width="46" height="46" rx="14" fill="#2A2622" stroke="${accent}" stroke-width="1.5"/>
+            <circle cx="46" cy="42" r="7.5" fill="#0D0C0B"/>
+            <circle cx="64" cy="42" r="7.5" fill="#0D0C0B"/>
+            <circle cx="46" cy="60" r="7.5" fill="#0D0C0B"/>
+            <circle cx="64" cy="60" r="4" fill="#FFE6C7"/>
+          `;
+          break;
+        case 'razr-flip':
+          return `
+            <svg class="device-svg-fallback" viewBox="0 0 180 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${phone.name}">
+              <defs>
+                <linearGradient id="g-${phone.id}" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="${body}"/>
+                  <stop offset="100%" stop-color="#0D1D33"/>
+                </linearGradient>
+              </defs>
+              <rect x="30" y="18" width="120" height="178" rx="22" fill="url(#g-${phone.id})" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
+              <rect x="36" y="24" width="108" height="92" rx="16" fill="#0A101C" stroke="${accent}" stroke-width="1.8"/>
+              <circle cx="58" cy="48" r="10" fill="#182235" stroke="#7DD3FC" stroke-width="2"/>
+              <circle cx="86" cy="48" r="10" fill="#182235" stroke="#7DD3FC" stroke-width="2"/>
+              <line x1="30" y1="120" x2="150" y2="120" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
+              <text x="90" y="160" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="11" font-weight="700" font-family="sans-serif">razr ultra</text>
+            </svg>
+          `;
+        default:
+          cameraIsland = `
+            <rect x="30" y="34" width="64" height="24" rx="12" fill="#2A2342" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+            <circle cx="46" cy="46" r="6.5" fill="#110E1C"/>
+            <circle cx="68" cy="46" r="6.5" fill="#110E1C"/>
+          `;
+      }
+
+      return `
+        <svg class="device-svg-fallback" viewBox="0 0 180 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${phone.name}">
+          <defs>
+            <linearGradient id="g-${phone.id}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${body}"/>
+              <stop offset="100%" stop-color="#0B0C14"/>
+            </linearGradient>
+          </defs>
+          <rect x="24" y="14" width="112" height="192" rx="22" fill="url(#g-${phone.id})" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
+          ${cameraIsland}
+          <text x="80" y="182" text-anchor="middle" fill="rgba(255,255,255,0.72)" font-size="9.5" font-weight="700" font-family="sans-serif">${phone.brand.toUpperCase()}</text>
+        </svg>
+      `;
+    }
+
+    function renderDeviceMedia(phone, extraClass = '') {
+      return `
+        <div class="media-slot">
+          ${buildFallbackSvgString(phone)}
+          <img
+            class="device-photo ${extraClass}"
+            src="${phone.image}"
+            alt="${phone.name} (${phone.colorName})"
+            referrerpolicy="no-referrer"
+            data-fallback-id="${phone.id}"
+          />
+        </div>
+      `;
+    }
+
+    function attachImageFallbacks(root = document) {
+      const imgs = root.querySelectorAll('img[data-fallback-id]');
+      imgs.forEach((img) => {
+        if (img.dataset.fallbackBound) return;
+        img.dataset.fallbackBound = '1';
+        const svg = img.previousElementSibling;
+
+        const markLoaded = () => {
+          img.classList.add('is-loaded');
+          if (svg) svg.classList.add('is-hidden');
+        };
+
+        if (img.complete) {
+          if (img.naturalWidth > 0) {
+            markLoaded();
+          } else {
+            img.remove();
+          }
+          return;
+        }
+
+        img.addEventListener('load', markLoaded);
+        img.addEventListener('error', () => img.remove());
+      });
+    }
+
+    function showToast(message) {
+      const stack = document.getElementById('toastStack');
+      if (!stack) return;
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = message;
+      stack.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        el.style.transition = 'all 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 2600);
+    }
+
+    function randomCartToast() {
+      const arr = TOAST_MESSAGES.cart;
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function bumpBadge(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('is-bump');
+      void el.offsetWidth;
+      el.classList.add('is-bump');
+      setTimeout(() => el.classList.remove('is-bump'), 280);
+    }
+
+    function renderHeroShowcase() {
+      const showcase = document.getElementById('heroShowcase');
+      const switcher = document.getElementById('heroSwitcher');
+      if (!showcase || !switcher) return;
+
+      const heroModels = [PHONES[0], PHONES[1], PHONES[4], PHONES[6]];
+      const current = heroModels[state.heroIndex % heroModels.length];
+
+      showcase.innerHTML = `
+        <div class="hero-phone-visual-wrap js-open-modal" data-id="${current.id}" style="cursor:pointer;">
+          ${renderDeviceMedia(current)}
+        </div>
+        <div class="hero-phone-caption">
+          <strong>${current.name} • ${current.colorName}</strong>
+          <span>${current.promoIcon} ${current.promoName} — ${formatPrice(current.price)}</span>
+        </div>
+      `;
+      attachImageFallbacks(showcase);
+
+      switcher.innerHTML = heroModels
+        .map(
+          (p, idx) => `
+          <button type="button" class="hero-dot-btn ${idx === state.heroIndex ? 'is-active' : ''}" data-hero-idx="${idx}">
+            ${p.brand}
+          </button>
+        `
+        )
+        .join('');
+
+      switcher.querySelectorAll('[data-hero-idx]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.heroIndex = Number(btn.dataset.heroIdx);
+          renderHeroShowcase();
+        });
+      });
+    }
+
+    function renderSpotlightImage() {
+      const box = document.getElementById('spotlightImgBox');
+      const iphone = getPhoneById('iphone-18-pro');
+      if (!box || !iphone) return;
+      box.innerHTML = renderDeviceMedia(iphone);
+      attachImageFallbacks(box);
+    }
+
+    function renderBattleArena() {
+      const arena = document.getElementById('battleArena');
+      if (!arena) return;
+
+      const titans = [
+        { phone: getPhoneById('iphone-18-pro'), cls: 'battle-card--apple', corner: 'Титановая классика' },
+        { phone: getPhoneById('galaxy-s26-ultra'), cls: 'battle-card--samsung', corner: 'Ультра-интеллект' },
+        { phone: getPhoneById('xiaomi-17-ultra'), cls: 'battle-card--xiaomi', corner: 'Оптика Leica' }
+      ];
+
+      arena.innerHTML = titans
+        .map(({ phone, cls, corner }, idx) => {
+          const votes = state.votes[phone.id] || 100;
+          const voted = state.votedIds.includes(phone.id);
+          return `
+            <article class="battle-card ${cls}">
+              <span class="battle-vs-badge">${idx === 1 ? 'VS №2' : idx === 0 ? 'VS №1' : 'VS №3'}</span>
+              <span class="battle-nickname">${phone.battleNickname} • ${corner}</span>
+              <div class="battle-media">${renderDeviceMedia(phone)}</div>
+              <h3>${phone.name}</h3>
+              <div class="battle-stats">
+                <div class="battle-stat-row"><span>Экран</span><strong>${phone.specs.screen}</strong></div>
+                <div class="battle-stat-row"><span>Чип</span><strong>${phone.specs.processor}</strong></div>
+                <div class="battle-stat-row"><span>Камера</span><strong>${phone.specs.cameras.split(';')[0]}</strong></div>
+                <div class="battle-stat-row"><span>Память / Цвет</span><strong>${phone.config}</strong></div>
+              </div>
+              <div class="battle-vote-row">
+                <button type="button" class="vote-btn ${voted ? 'is-voted' : ''}" data-vote-id="${phone.id}">
+                  🔥 Голос (${votes})
+                </button>
+                <button type="button" class="btn btn--primary btn--sm js-add-cart" data-id="${phone.id}">
+                  ${formatPrice(phone.price)}
+                </button>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      attachImageFallbacks(arena);
+    }
+
+    function getFilteredPhones() {
+      return PHONES.filter((phone) => {
+        if (state.brand !== 'all' && phone.brand !== state.brand) return false;
+        if (phone.price > state.maxPrice) return false;
+        if (state.priceTier === 'budget' && phone.price >= 55000) return false;
+        if (state.priceTier === 'mid' && (phone.price < 55000 || phone.price > 115000)) return false;
+        if (state.priceTier === 'premium' && phone.price <= 115000) return false;
+
+        if (state.feature === '144hz' && !phone.filters.hz144) return false;
+        if (state.feature === 'big-battery' && !phone.filters.bigBattery) return false;
+        if (state.feature === 'esim' && !phone.filters.esim) return false;
+        if (state.feature === 'foldable' && !phone.filters.foldable) return false;
+        if (state.feature === 'top-camera' && !phone.filters.topCamera) return false;
+
+        return true;
+      }).sort((a, b) => {
+        switch (state.sort) {
+          case 'popularity':
+            return b.popularity - a.popularity;
+          case 'price-asc':
+            return a.price - b.price;
+          case 'price-desc':
+            return b.price - a.price;
+          case 'discount':
+            return (b.oldPrice - b.price) - (a.oldPrice - a.price);
+          default:
+            return a.featuredRank - b.featuredRank;
+        }
+      });
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById('catalogGrid');
+      const emptyState = document.getElementById('emptyState');
+      const visibleCount = document.getElementById('visibleCount');
+      if (!grid || !emptyState || !visibleCount) return;
+
+      const list = getFilteredPhones();
+      visibleCount.textContent = String(list.length);
+
+      if (list.length === 0) {
+        grid.innerHTML = '';
+        emptyState.hidden = false;
+        return;
+      }
+
+      emptyState.hidden = true;
+      grid.innerHTML = list
+        .map((phone, idx) => {
+          const isFav = state.favs.includes(phone.id);
+          const isCmp = state.compareIds.includes(phone.id);
+          const saving = phone.oldPrice - phone.price;
+
+          return `
+            <article class="phone-card ${phone.cardVariant}" style="animation-delay:${idx * 0.04}s">
+              <div class="card-top-bar">
+                <span class="promo-badge ${phone.promoBadgeClass}">
+                  ${phone.promoIcon} ${phone.promoName}
+                </span>
+                <div class="card-icon-actions">
+                  <button
+                    type="button"
+                    class="mini-action-btn js-toggle-compare ${isCmp ? 'is-compared' : ''}"
+                    data-id="${phone.id}"
+                    title="Сравнить"
+                    aria-label="Добавить ${phone.name} к сравнению"
+                  >⚔️</button>
+                  <button
+                    type="button"
+                    class="mini-action-btn js-toggle-fav ${isFav ? 'is-active' : ''}"
+                    data-id="${phone.id}"
+                    title="В избранное"
+                    aria-label="Добавить ${phone.name} в избранное"
+                  >${isFav ? '💖' : '🤍'}</button>
+                </div>
+              </div>
+
+              <div class="card-body-split">
+                <div class="card-media js-open-modal" data-id="${phone.id}">
+                  ${renderDeviceMedia(phone)}
+                </div>
+
+                <div class="card-info">
+                  <span class="card-tag-label">✦ ${phone.funnyLabel}</span>
+                  <h3 class="card-title">${phone.name}</h3>
+                  <div class="card-brand-meta">${phone.brand} • ${phone.config}</div>
+                  <p class="card-desc">${phone.shortDesc}</p>
+
+                  <div class="card-specs-chips">
+                    ${phone.quickChips.map((chip) => `<span class="spec-pill">${chip}</span>`).join('')}
+                  </div>
+
+                  <div class="card-promo-perk">
+                    ${phone.promoPerk}
+                  </div>
+                </div>
+              </div>
+
+              <div class="card-footer">
+                <div class="card-price-box js-open-modal" data-id="${phone.id}" title="Нажми для подробностей">
+                  <span class="card-old-price">${formatPrice(phone.oldPrice)} • выгода ${formatPrice(saving)}</span>
+                  <span class="card-price">${formatPrice(phone.price)}</span>
+                </div>
+                <div class="card-actions">
+                  <button type="button" class="btn btn--outline-light btn--sm js-open-modal" data-id="${phone.id}">
+                    Подробнее
+                  </button>
+                  <button type="button" class="btn btn--primary btn--sm js-add-cart" data-id="${phone.id}">
+                    В корзину 🛒
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      attachImageFallbacks(grid);
+    }
+
+    function renderMoodResults() {
+      const container = document.getElementById('moodResults');
+      if (!container) return;
+
+      const matched = PHONES.filter((p) => p.moods && p.moods[state.mood]);
+      container.innerHTML = matched
+        .map(
+          (phone) => `
+          <article class="mood-card">
+            <div class="mood-card-media js-open-modal" data-id="${phone.id}" style="cursor:pointer;">
+              ${renderDeviceMedia(phone)}
+            </div>
+            <div>
+              <span class="promo-badge ${phone.promoBadgeClass}">${phone.promoIcon} ${phone.promoName}</span>
+              <h3 style="margin:10px 0 4px; font-family:var(--font-display); font-size:1.05rem;">${phone.name}</h3>
+              <div style="font-size:0.82rem; color:var(--text-muted); margin-bottom:10px;">${phone.config}</div>
+              <div class="mood-why">💡 ${phone.moods[state.mood]}</div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:auto; padding-top:8px;">
+              <strong style="font-family:var(--font-display);">${formatPrice(phone.price)}</strong>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="btn btn--ghost btn--sm js-open-modal" data-id="${phone.id}">Детали</button>
+                <button type="button" class="btn btn--primary btn--sm js-add-cart" data-id="${phone.id}">Беру!</button>
+              </div>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+
+      attachImageFallbacks(container);
+    }
+
+    function renderCompare() {
+      const picker = document.getElementById('comparePickerBar');
+      const table = document.getElementById('compareTable');
+      const countEl = document.getElementById('compareCount');
+      const diffOnly = document.getElementById('diffOnlyToggle')?.checked;
+
+      if (countEl) countEl.textContent = String(state.compareIds.length);
+      if (!picker || !table) return;
+
+      picker.innerHTML = PHONES.map((phone) => {
+        const selected = state.compareIds.includes(phone.id);
+        return `
+          <button type="button" class="compare-toggle-pill ${selected ? 'is-selected' : ''}" data-cmp-id="${phone.id}">
+            ${selected ? '✓ ' : '+ '}${phone.name}
+          </button>
+        `;
+      }).join('');
+
+      const selectedPhones = state.compareIds.map(getPhoneById).filter(Boolean);
+      if (selectedPhones.length === 0) {
+        table.innerHTML = `<tr><td style="padding:28px; text-align:center;">Выбери хотя бы 2 смартфона выше, чтобы увидеть сравнение.</td></tr>`;
+        return;
+      }
+
+      const headHtml = `
+        <thead>
+          <tr>
+            <th>Параметр</th>
+            ${selectedPhones
+              .map(
+                (p) => `
+              <th class="compare-head-cell">
+                <div class="compare-head-media">${renderDeviceMedia(p)}</div>
+                <div style="font-family:var(--font-display); font-size:0.95rem;">${p.name}</div>
+                <div style="font-size:0.78rem; color:var(--text-muted); margin:4px 0 8px;">${p.config}</div>
+                <div style="font-weight:800; color:var(--lime); margin-bottom:8px;">${formatPrice(p.price)}</div>
+                <button type="button" class="btn btn--primary btn--sm js-add-cart" data-id="${p.id}">В корзину</button>
+              </th>
+            `
+              )
+              .join('')}
+          </tr>
+        </thead>
+      `;
+
+      const bodyRows = COMPARE_PARAMS.map((param) => {
+        const values = selectedPhones.map((p) => p.specs[param.key]);
+        const allSame = values.every((v) => v === values[0]);
+        const rowClass = !allSame && diffOnly ? 'compare-row-diff' : '';
+
+        return `
+          <tr class="${rowClass}">
+            <td>${param.label}</td>
+            ${values.map((val) => `<td>${val}</td>`).join('')}
+          </tr>
+        `;
+      }).join('');
+
+      table.innerHTML = `${headHtml}<tbody>${bodyRows}</tbody>`;
+      attachImageFallbacks(table);
+    }
+
+    function renderBundles() {
+      const grid = document.getElementById('bundlesGrid');
+      if (!grid) return;
+
+      grid.innerHTML = BUNDLES.map((bundle) => {
+        const phone = getPhoneById(bundle.phoneId);
+        return `
+          <article class="bundle-card">
+            <div class="bundle-visual">
+              ${renderDeviceMedia(phone)}
+              <span class="bundle-emoji-plus" aria-hidden="true">${bundle.emoji}</span>
+            </div>
+            <div class="bundle-info">
+              <span class="bundle-badge">${bundle.badge}</span>
+              <h3>${bundle.title}</h3>
+              <p>${bundle.desc}</p>
+              <div class="bundle-buy">
+                <div class="bundle-price">
+                  <strong>${formatPrice(bundle.price)}</strong>
+                  <span>${bundle.saveText}</span>
+                </div>
+                <button type="button" class="btn btn--primary btn--sm js-add-bundle" data-bundle-id="${bundle.id}">
+                  Взять комплект ⚡
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      attachImageFallbacks(grid);
+    }
+
+    function openProductModal(phoneId) {
+      const phone = getPhoneById(phoneId);
+      const modal = document.getElementById('productModal');
+      const body = document.getElementById('productModalBody');
+      if (!phone || !modal || !body) return;
+
+      const isFav = state.favs.includes(phone.id);
+
+      body.innerHTML = `
+        <div class="modal-grid">
+          <div class="modal-media-box">
+            ${renderDeviceMedia(phone)}
+          </div>
+          <div>
+            <span class="promo-badge ${phone.promoBadgeClass}">${phone.promoIcon} ${phone.promoName}</span>
+            <h2 id="modalTitle" style="font-family:var(--font-display); margin:12px 0 6px;">${phone.name}</h2>
+            <div style="color:var(--text-muted); margin-bottom:10px;">${phone.brand} • ${phone.config}</div>
+            <p style="margin:0 0 12px;">${phone.shortDesc}</p>
+            <div class="card-promo-perk">${phone.promoPerk}</div>
+
+            <div class="modal-specs-table">
+              <div class="modal-spec-row"><span>Экран</span><strong>${phone.specs.screen}</strong></div>
+              <div class="modal-spec-row"><span>Процессор</span><strong>${phone.specs.processor}</strong></div>
+              <div class="modal-spec-row"><span>Память</span><strong>${phone.specs.memory}</strong></div>
+              <div class="modal-spec-row"><span>Камеры</span><strong>${phone.specs.cameras}</strong></div>
+              <div class="modal-spec-row"><span>Батарея</span><strong>${phone.specs.battery}</strong></div>
+              <div class="modal-spec-row"><span>Связь и SIM</span><strong>${phone.specs.connectivity}</strong></div>
+              <div class="modal-spec-row"><span>ОС</span><strong>${phone.specs.os}</strong></div>
+              <div class="modal-spec-row"><span>Фишки</span><strong>${phone.specs.features}</strong></div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-top:16px;">
+              <div>
+                <span class="card-old-price">${formatPrice(phone.oldPrice)}</span>
+                <strong style="font-family:var(--font-display); font-size:1.5rem;">${formatPrice(phone.price)}</strong>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn--ghost btn--sm js-toggle-fav" data-id="${phone.id}">
+                  ${isFav ? '💖 В избранном' : '🤍 В избранное'}
+                </button>
+                <button type="button" class="btn btn--primary js-add-cart" data-id="${phone.id}">
+                  Добавить в корзину 🛒
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      attachImageFallbacks(body);
+      modal.hidden = false;
+      modal.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeProductModal() {
+      const modal = document.getElementById('productModal');
+      if (!modal) return;
+      modal.hidden = true;
+      modal.setAttribute('aria-hidden', 'true');
+    }
+
+    function addToCart(itemObj) {
+      const existing = state.cart.find((c) => c.uid === itemObj.uid);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ ...itemObj, qty: 1 });
+      }
+      saveStorage('hp_cart', state.cart);
+      renderCart();
+      bumpBadge('cartCount');
+      showToast(randomCartToast());
+    }
+
+    function addPhoneToCart(phoneId) {
+      const phone = getPhoneById(phoneId);
+      if (!phone) return;
+      addToCart({
+        uid: `phone-${phone.id}`,
+        phoneId: phone.id,
+        title: phone.name,
+        subtitle: `${phone.colorName} • ${phone.promoName}`,
+        price: phone.price,
+        oldPrice: phone.oldPrice
+      });
+    }
+
+    function addBundleToCart(bundleId) {
+      const bundle = BUNDLES.find((b) => b.id === bundleId);
+      if (!bundle) return;
+      addToCart({
+        uid: `bundle-${bundle.id}`,
+        phoneId: bundle.phoneId,
+        title: bundle.title,
+        subtitle: bundle.saveText,
+        price: bundle.price,
+        oldPrice: bundle.price + 5000
+      });
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cartItems');
+      const summary = document.getElementById('cartSummary');
+      const countEl = document.getElementById('cartCount');
+
+      const totalQty = state.cart.reduce((acc, item) => acc + item.qty, 0);
+      if (countEl) countEl.textContent = String(totalQty);
+      if (!container || !summary) return;
+
+      if (state.cart.length === 0) {
+        container.innerHTML = `
+          <div style="text-align:center; padding:48px 14px; color:var(--text-muted);">
+            <div style="font-size:2.6rem; margin-bottom:8px;">🛸</div>
+            <strong style="color:#fff;">Корзина пока невесома</strong>
+            <p style="font-size:0.86rem;">Добавь смартфон или крутой комплект из витрины!</p>
+          </div>
+        `;
+        summary.innerHTML = `
+          <div class="cart-summary-total"><span>Итого</span><span>0 ₽</span></div>
+        `;
+        return;
+      }
+
+      container.innerHTML = state.cart
+        .map((item) => {
+          const phone = getPhoneById(item.phoneId);
+          return `
+            <div class="drawer-item">
+              <div class="drawer-item-media">${phone ? renderDeviceMedia(phone) : '📱'}</div>
+              <div>
+                <strong style="font-size:0.9rem; display:block;">${item.title}</strong>
+                <small style="color:var(--text-muted);">${item.subtitle}</small>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
+                  <strong style="color:var(--lime);">${formatPrice(item.price * item.qty)}</strong>
+                  <button type="button" class="btn btn--ghost btn--sm" data-remove-cart="${item.uid}" style="padding:4px 8px;">✕</button>
+                </div>
+                <div class="qty-row">
+                  <button type="button" class="qty-btn" data-qty-delta="-1" data-uid="${item.uid}">−</button>
+                  <span>${item.qty}</span>
+                  <button type="button" class="qty-btn" data-qty-delta="1" data-uid="${item.uid}">+</button>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      attachImageFallbacks(container);
+
+      const rawTotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const promoDiscount = state.promoApplied ? Math.round(rawTotal * 0.05) : 0;
+      const finalTotal = rawTotal - promoDiscount;
+
+      summary.innerHTML = `
+        <div style="display:flex; justify-content:space-between; color:var(--text-muted);">
+          <span>Товаров (${totalQty})</span><span>${formatPrice(rawTotal)}</span>
+        </div>
+        ${
+          state.promoApplied
+            ? `<div style="display:flex; justify-content:space-between; color:var(--lime);"><span>Промокод COSMOS (-5%)</span><span>−${formatPrice(promoDiscount)}</span></div>`
+            : ''
+        }
+        <div class="cart-summary-total">
+          <span>Итого (демо)</span>
+          <span>${formatPrice(finalTotal)}</span>
+        </div>
+      `;
+    }
+
+    function toggleFavorite(phoneId) {
+      const idx = state.favs.indexOf(phoneId);
+      if (idx >= 0) {
+        state.favs.splice(idx, 1);
+        showToast(TOAST_MESSAGES.favRemove);
+      } else {
+        state.favs.push(phoneId);
+        showToast(TOAST_MESSAGES.favAdd);
+      }
+      saveStorage('hp_favs', state.favs);
+      bumpBadge('favCount');
+      renderFavorites();
+      renderCatalog();
+    }
+
+    function renderFavorites() {
+      const container = document.getElementById('favItems');
+      const countEl = document.getElementById('favCount');
+      if (countEl) countEl.textContent = String(state.favs.length);
+      if (!container) return;
+
+      if (state.favs.length === 0) {
+        container.innerHTML = `
+          <div style="text-align:center; padding:48px 14px; color:var(--text-muted);">
+            <div style="font-size:2.6rem; margin-bottom:8px;">💖</div>
+            <strong style="color:#fff;">Пока никого не приметил</strong>
+            <p style="font-size:0.86rem;">Нажимай сердечко на карточках, чтобы сохранить фаворитов.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = state.favs
+        .map((id) => {
+          const p = getPhoneById(id);
+          if (!p) return '';
+          return `
+            <div class="drawer-item">
+              <div class="drawer-item-media">${renderDeviceMedia(p)}</div>
+              <div>
+                <strong style="font-size:0.9rem; display:block;">${p.name}</strong>
+                <small style="color:var(--text-muted);">${p.config}</small>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px; gap:6px;">
+                  <strong>${formatPrice(p.price)}</strong>
+                  <div style="display:flex; gap:6px;">
+                    <button type="button" class="btn btn--primary btn--sm js-add-cart" data-id="${p.id}">В корзину</button>
+                    <button type="button" class="btn btn--ghost btn--sm js-toggle-fav" data-id="${p.id}">✕</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      attachImageFallbacks(container);
+    }
+
+    function toggleCompare(phoneId) {
+      const idx = state.compareIds.indexOf(phoneId);
+      if (idx >= 0) {
+        if (state.compareIds.length <= 2) {
+          showToast('Оставь хотя бы 2 смартфона для честной битвы ⚔️');
+          return;
+        }
+        state.compareIds.splice(idx, 1);
+        showToast(TOAST_MESSAGES.compareRemove);
+      } else {
+        if (state.compareIds.length >= 4) {
+          state.compareIds.shift();
+        }
+        state.compareIds.push(phoneId);
+        showToast(TOAST_MESSAGES.compareAdd);
+      }
+      saveStorage('hp_compare', state.compareIds);
+      bumpBadge('compareCount');
+      renderCompare();
+      renderCatalog();
+    }
+
+    function openDrawer(drawerId) {
+      const el = document.getElementById(drawerId);
+      if (!el) return;
+      el.hidden = false;
+      el.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeDrawer(drawerId) {
+      const el = document.getElementById(drawerId);
+      if (!el) return;
+      el.hidden = true;
+      el.setAttribute('aria-hidden', 'true');
+    }
+
+    function resetFilters() {
+      state.brand = 'all';
+      state.priceTier = 'all';
+      state.maxPrice = 180000;
+      state.feature = 'all';
+      state.sort = 'featured';
+
+      document.querySelectorAll('#brandFilters .filter-chip').forEach((c) => {
+        c.classList.toggle('is-active', c.dataset.brand === 'all');
+      });
+      const pf = document.getElementById('priceFilter');
+      const pr = document.getElementById('priceRange');
+      const prv = document.getElementById('priceRangeVal');
+      const ff = document.getElementById('featureFilter');
+      const ss = document.getElementById('sortSelect');
+      if (pf) pf.value = 'all';
+      if (pr) pr.value = '180000';
+      if (prv) prv.textContent = formatPrice(180000);
+      if (ff) ff.value = 'all';
+      if (ss) ss.value = 'featured';
+
+      renderCatalog();
+    }
+
+    function bindEvents() {
+      const burgerBtn = document.getElementById('burgerBtn');
+      const mainNav = document.getElementById('mainNav');
+      if (burgerBtn && mainNav) {
+        burgerBtn.addEventListener('click', () => {
+          const isOpen = mainNav.classList.toggle('is-open');
+          burgerBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+        mainNav.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => {
+            mainNav.classList.remove('is-open');
+            burgerBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      document.getElementById('brandFilters')?.addEventListener('click', (e) => {
+        const chip = e.target.closest('.filter-chip');
+        if (!chip) return;
+        state.brand = chip.dataset.brand;
+        document.querySelectorAll('#brandFilters .filter-chip').forEach((c) => c.classList.remove('is-active'));
+        chip.classList.add('is-active');
+        renderCatalog();
+      });
+
+      document.getElementById('priceFilter')?.addEventListener('change', (e) => {
+        state.priceTier = e.target.value;
+        renderCatalog();
+      });
+
+      document.getElementById('priceRange')?.addEventListener('input', (e) => {
+        state.maxPrice = Number(e.target.value);
+        const label = document.getElementById('priceRangeVal');
+        if (label) label.textContent = formatPrice(state.maxPrice);
+        renderCatalog();
+      });
+
+      document.getElementById('featureFilter')?.addEventListener('change', (e) => {
+        state.feature = e.target.value;
+        renderCatalog();
+      });
+
+      document.getElementById('sortSelect')?.addEventListener('change', (e) => {
+        state.sort = e.target.value;
+        renderCatalog();
+      });
+
+      document.getElementById('resetFiltersBtn')?.addEventListener('click', resetFilters);
+      document.getElementById('emptyResetBtn')?.addEventListener('click', resetFilters);
+
+      document.getElementById('moodTabs')?.addEventListener('click', (e) => {
+        const tab = e.target.closest('.mood-tab');
+        if (!tab) return;
+        state.mood = tab.dataset.mood;
+        document.querySelectorAll('#moodTabs .mood-tab').forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        renderMoodResults();
+      });
+
+      document.getElementById('comparePickerBar')?.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-cmp-id]');
+        if (!btn) return;
+        toggleCompare(btn.dataset.cmpId);
+      });
+
+      document.getElementById('diffOnlyToggle')?.addEventListener('change', renderCompare);
+      document.getElementById('resetCompareBtn')?.addEventListener('click', () => {
+        state.compareIds = ['iphone-18-pro', 'galaxy-s26-ultra', 'tecno-camon-50'];
+        saveStorage('hp_compare', state.compareIds);
+        renderCompare();
+        renderCatalog();
+        showToast('Возвращена базовая троица сравнения ⚔️');
+      });
+
+      document.getElementById('rouletteBtn')?.addEventListener('click', () => {
+        const pick = PHONES[Math.floor(Math.random() * PHONES.length)];
+        const box = document.getElementById('rouletteResult');
+        if (!box) return;
+        box.hidden = false;
+        box.innerHTML = `
+          <div>
+            <small style="color:var(--lime); font-weight:800;">🎲 КОСМОС ВЫБРАЛ ДЛЯ ТЕБЯ:</small>
+            <h3 style="margin:4px 0; font-family:var(--font-display);">${pick.name}</h3>
+            <div style="font-size:0.88rem; color:var(--text-muted);">${pick.promoIcon} ${pick.promoName} — ${formatPrice(pick.price)}</div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn--ghost btn--sm js-open-modal" data-id="${pick.id}">Смотреть</button>
+            <button type="button" class="btn btn--primary btn--sm js-add-cart" data-id="${pick.id}">В корзину 🚀</button>
+          </div>
+        `;
+      });
+
+      document.addEventListener('click', (e) => {
+        const addCartBtn = e.target.closest('.js-add-cart');
+        if (addCartBtn) {
+          addPhoneToCart(addCartBtn.dataset.id);
+          return;
+        }
+
+        const addBundleBtn = e.target.closest('.js-add-bundle');
+        if (addBundleBtn) {
+          addBundleToCart(addBundleBtn.dataset.bundleId);
+          return;
+        }
+
+        const favBtn = e.target.closest('.js-toggle-fav');
+        if (favBtn) {
+          toggleFavorite(favBtn.dataset.id);
+          if (!document.getElementById('productModal').hidden) {
+            openProductModal(favBtn.dataset.id);
+          }
+          return;
+        }
+
+        const cmpBtn = e.target.closest('.js-toggle-compare');
+        if (cmpBtn) {
+          toggleCompare(cmpBtn.dataset.id);
+          return;
+        }
+
+        const modalTrigger = e.target.closest('.js-open-modal');
+        if (modalTrigger) {
+          openProductModal(modalTrigger.dataset.id);
+          return;
+        }
+
+        const voteBtn = e.target.closest('[data-vote-id]');
+        if (voteBtn) {
+          const id = voteBtn.dataset.voteId;
+          if (state.votedIds.includes(id)) {
+            showToast('Ты уже поддержал этого титана! ⚡');
+            return;
+          }
+          state.votedIds.push(id);
+          state.votes[id] = (state.votes[id] || 100) + 1;
+          saveStorage('hp_voted_ids', state.votedIds);
+          saveStorage('hp_votes', state.votes);
+          renderBattleArena();
+          showToast('Голос засчитан в битве титанов! 🔥');
+          return;
+        }
+
+        const closeDrawerTarget = e.target.closest('[data-close-drawer]');
+        if (closeDrawerTarget) {
+          closeDrawer(closeDrawerTarget.dataset.closeDrawer);
+          return;
+        }
+
+        const qtyBtn = e.target.closest('[data-qty-delta]');
+        if (qtyBtn) {
+          const uid = qtyBtn.dataset.uid;
+          const delta = Number(qtyBtn.dataset.qtyDelta);
+          const item = state.cart.find((c) => c.uid === uid);
+          if (item) {
+            item.qty += delta;
+            if (item.qty <= 0) {
+              state.cart = state.cart.filter((c) => c.uid !== uid);
+            }
+            saveStorage('hp_cart', state.cart);
+            renderCart();
+          }
+          return;
+        }
+
+        const removeCartBtn = e.target.closest('[data-remove-cart]');
+        if (removeCartBtn) {
+          state.cart = state.cart.filter((c) => c.uid !== removeCartBtn.dataset.removeCart);
+          saveStorage('hp_cart', state.cart);
+          renderCart();
+        }
+      });
+
+      document.getElementById('closeProductModal')?.addEventListener('click', closeProductModal);
+      document.getElementById('productModal')?.addEventListener('click', (e) => {
+        if (e.target.id === 'productModal') closeProductModal();
+      });
+
+      document.getElementById('openCartBtn')?.addEventListener('click', () => openDrawer('cartDrawer'));
+      document.getElementById('openFavBtn')?.addEventListener('click', () => openDrawer('favDrawer'));
+
+      document.getElementById('applyPromoBtn')?.addEventListener('click', () => {
+        const input = document.getElementById('promoCodeInput');
+        const code = (input?.value || '').trim().toUpperCase();
+        if (code === 'COSMOS') {
+          state.promoApplied = true;
+          renderCart();
+          showToast('Промокод COSMOS активирован: -5% на корзину! 🛸');
+        } else {
+          showToast('Попробуй секретный промокод COSMOS 😉');
+        }
+      });
+
+      document.getElementById('checkoutBtn')?.addEventListener('click', () => {
+        if (state.cart.length === 0) {
+          showToast('Сначала добавь хотя бы один смартфон в корзину 📱');
+          return;
+        }
+        state.cart = [];
+        state.promoApplied = false;
+        saveStorage('hp_cart', state.cart);
+        renderCart();
+        closeDrawer('cartDrawer');
+        showToast('Ура! Демо-заказ оформлен — карманный космос уже летит к тебе 🚀');
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeProductModal();
+          closeDrawer('cartDrawer');
+          closeDrawer('favDrawer');
+        }
+      });
+    }
+
+    function initApp() {
+      renderHeroShowcase();
+      renderSpotlightImage();
+      renderBattleArena();
+      renderCatalog();
+      renderMoodResults();
+      renderCompare();
+      renderBundles();
+      renderCart();
+      renderFavorites();
+      bindEvents();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
