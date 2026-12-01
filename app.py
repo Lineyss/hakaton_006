@@ -1,97 +1,94 @@
-import json
-import re
-import sys
-from pathlib import Path
-from typing import Any
+import logging
+from services.server.server import Server
+from services.db.dbWorker import PgWorker
+from services.parser.mocParser import Parser
+from services.integrations.middleware  import IngestionService
+from services.exceptions import DatabaseError, ParserError, ConfigurationError
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
+)
+logger = logging.getLogger(__name__)
 
 
-def _find_js_array(html: str, var_name: str = "PRODUCTS") -> str:
-    """Находит границы массива, считая скобки, но не считая их внутри строк."""
-    m = re.search(rf"\b(?:const|let|var)\s+{re.escape(var_name)}\s*=\s*\[", html)
-    if not m:
-        raise ValueError(f"Не найдено объявление {var_name}")
+class App:
+    db = None
+    ingestions = None
 
-    start = m.end() - 1
-    depth = 0
-    in_str = None
-    escaped = False
+    def _load_db(self):
+        try:
+            logger.info("Инициализация подключения к БД...")
+            self.db = PgWorker()
+            logger.info("Подключение к БД успешно")
+        except DatabaseError:
+            raise
+        except Exception as e:
+            msg = f"Не удалось подключиться к БД: {e}"
+            logger.error(msg)
+            raise DatabaseError(msg) from e
 
-    for i in range(start, len(html)):
-        ch = html[i]
-        if in_str:
-            if escaped:
-                escaped = False
-            elif ch == "\\":
-                escaped = True
-            elif ch == in_str:
-                in_str = None
-            continue
+    def _load_parser(self):
+        try:
+            logger.info("Инициализация парсера...")
+            self.parser = Parser()
+            logger.info("Парсер инициализирован")
+        except ParserError:
+            raise
+        except Exception as e:
+            msg = f"Не удалось инициализировать парсер: {e}"
+            logger.error(msg)
+            raise ParserError(msg) from e        
 
-        if ch in ('"', "'"):
-            in_str = ch
-        elif ch == "[":
-            depth += 1
-        elif ch == "]":
-            depth -= 1
-            if depth == 0:
-                return html[start:i + 1]
+    def _load_ingestion_service(self):
+        if not self.db:
+            raise DatabaseError("База данных не подключена")
+        if not self.parser:
+            logger.warning("Парсер не доступен, ingestion сервис не инициализирован")
+            self.ingestions = None
+            return
 
-    raise ValueError("Не найдена закрывающая скобка")
+        self.ingestions = IngestionService(self.db, self.parser)
 
+    def _load_services(self):
+        logger.info("=" * 50)
+        logger.info("Запуск приложения")
+        logger.info("=" * 50)
 
-def _quote_keys(s: str) -> str:
-    """Оборачивает JS-ключи в кавычки, но только вне строковых литералов."""
-    key_re = re.compile(r"(?<=[{,])(\s*)([a-zA-Z_$][a-zA-Z0-9_$]*)(\s*):")
+        try:
+            self._load_db()
+        except DatabaseError:
+            logger.critical("Критическая ошибка: БД недоступна. Запуск невозможен.")
+            raise
 
-    def _fix(chunk: str) -> str:
-        return key_re.sub(r'\1"\2"\3:', chunk)
+        try:
+            self._load_parser()
+        except ParserError:
+            logger.warning("Парсер не доступен, но БД работает")
+            self.parser = None
 
-    out = []
-    i, n, last = 0, len(s), 0
-    while i < n:
-        ch = s[i]
-        if ch in ('"', "'"):
-            out.append(_fix(s[last:i]))
-            j = i + 1
-            escaped = False
-            while j < n:
-                if escaped:
-                    escaped = False
-                elif s[j] == "\\":
-                    escaped = True
-                elif s[j] == ch:
-                    break
-                j += 1
-            out.append(s[i:j + 1])
-            i = j + 1
-            last = i
-        else:
-            i += 1
-    out.append(_fix(s[last:]))
-    return "".join(out)
+        self._load_ingestion_service()
 
+        logger.info("Все сервисы загружены")
+    
+    def start(self):
+        self._load_services()
+        try:
+            logger.info("Запуск веб-сервера на http://localhost:8000")
+            server = Server(self.db, self.ingestions)
+            server.start()
+        except ConfigurationError as e:
+            logger.critical("Ошибка конфигурации: %s", e.message)
+        except DatabaseError as e:
+            logger.critical("Ошибка БД: %s", e.message)
+        except ParserError as e:
+            logger.error("Ошибка парсера: %s", e.message)
+        except KeyboardInterrupt:
+            logger.info("Приложение остановлено пользователем")
+        except Exception as e:
+            logger.critical("Неожиданная ошибка: %s", e, exc_info=True)
+        finally:
+            logger.info("Приложение остановлено")
 
-def _js_to_py(js_array: str) -> list[dict[str, Any]]:
-    inner = js_array[1:-1]
-    inner = _quote_keys(inner)
-    inner = re.sub(r",(\s*[}\]])", r"\1", inner)
-    return json.loads(f"[{inner}]")
-
-
-def extract_products(path: str | Path, var_name: str = "PRODUCTS") -> list[dict[str, Any]]:
-    html = Path(path).read_text(encoding="utf-8")
-    return _js_to_py(_find_js_array(html, var_name=var_name))
-
-
-def main():
-    file_path = "ds/mouse_store.html"
-    try:
-        products = extract_products(file_path)
-        result = json.dumps(products, ensure_ascii=False, indent=2)
-        print(result)
-        print(type(result))
-    except Exception as e:
-        print(f"Ошибка: {e}", file=sys.stderr)
-
-if __name__ == '__main__':
-    main()
+if __name__ == "__main__":
+    App().start()
