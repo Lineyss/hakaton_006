@@ -11,3 +11,4 @@ class ServiceBase:
     DB_PORT = settings.DB_PORT
     DB_NAME = settings.DB_NAME
     STATIC_PATH = settings.STATIC_DIR
+    CHROME_PATH = settings.CHROME_PATH

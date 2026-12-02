@@ -1,7 +1,8 @@
 import logging
 from services.server.server import Server
 from services.db.dbWorker import PgWorker
-from services.parser.mocParser import Parser
+from services.parser import ParserBase
+from services.parser.parsers import *
 from services.integrations.middleware  import IngestionService
 from services.exceptions import DatabaseError, ParserError, ConfigurationError
 
@@ -30,25 +31,25 @@ class App:
 
     def _load_parser(self):
         try:
-            logger.info("Инициализация парсера...")
-            self.parser = Parser()
-            logger.info("Парсер инициализирован")
-        except ParserError:
-            raise
+            logger.info("Инициализация парсеров...")
+            registry = ParserBase.get_registry()
+            logger.info("Зарегистрировано парсеров: %d", len(registry))
+            for source_code, parser_cls in registry.items():
+                logger.info("  - %s (%s)", source_code, parser_cls.__name__)
         except Exception as e:
-            msg = f"Не удалось инициализировать парсер: {e}"
+            msg = f"Не удалось инициализировать парсеры: {e}"
             logger.error(msg)
-            raise ParserError(msg) from e        
+            raise ParserError(msg) from e
 
     def _load_ingestion_service(self):
         if not self.db:
             raise DatabaseError("База данных не подключена")
-        if not self.parser:
-            logger.warning("Парсер не доступен, ingestion сервис не инициализирован")
-            self.ingestions = None
-            return
 
-        self.ingestions = IngestionService(self.db, self.parser)
+        parsers = {}
+        for source_code, parser_cls in ParserBase.get_registry().items():
+            parsers[source_code] = parser_cls()
+
+        self.ingestions = IngestionService(self.db, parsers)
 
     def _load_services(self):
         logger.info("=" * 50)

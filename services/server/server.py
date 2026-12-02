@@ -1,5 +1,6 @@
 import logging
 import os
+import re
 from typing import Optional
 from pathlib import Path
 
@@ -126,7 +127,7 @@ class Server(ServiceBase):
                 if not uploaded_files:
                     raise HTTPException(status_code=400, detail="Нет HTML файлов для сканирования")
                 
-                stats = self.integration.run()
+                stats = self.integration.run_html()
                 
                 for filename in uploaded_files:
                     file_path = html_path / filename
@@ -190,6 +191,40 @@ class Server(ServiceBase):
                 raise
             except Exception as e:
                 logger.error("Ошибка удаления файла: %s", e, exc_info=True)
+                raise HTTPException(status_code=500, detail=str(e))
+
+        @self.app.post("/api/scan/ozon")
+        def run_ozon_scan(request: dict = Body(default=None)):
+            if not self.integration:
+                raise HTTPException(status_code=503, detail="Сервис ingestion не инициализирован")
+            try:
+                if not request:
+                    raise HTTPException(status_code=400, detail="Отсутствуют параметры")
+                
+                url = request.get("url", "").strip()
+                max_pages = request.get("max_pages", 1)
+                max_products = request.get("max_products", 10)
+                
+                if not url:
+                    raise HTTPException(status_code=400, detail="URL обязателен")
+                
+                ozon_pattern = r"^https?://(www\.)?ozon\."
+                if not re.match(ozon_pattern, url):
+                    raise HTTPException(status_code=400, detail="URL должен быть ozon.ru")
+                
+                logger.info("Сканирование Ozon: url=%s pages=%d products=%d", url, max_pages, max_products)
+                
+                stats = self.integration.run_ozon(
+                    url=url,
+                    max_pages=int(max_pages),
+                    max_products=int(max_products),
+                )
+                
+                return {"status": "success", "stats": stats}
+            except HTTPException:
+                raise
+            except Exception as e:
+                logger.error("Ошибка при сканировании Ozon: %s", e, exc_info=True)
                 raise HTTPException(status_code=500, detail=str(e))
 
         @self.app.get("/api/tasks")

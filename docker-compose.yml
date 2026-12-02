@@ -18,6 +18,7 @@ services:
       - hakaton
     volumes:
       - ./ds:/app/ds
+      - ./chrome:/app/chrome
 
   postgres:
     image: postgres:16-alpine

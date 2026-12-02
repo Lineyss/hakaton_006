@@ -11,22 +11,22 @@
     <div class="app-container">
         <aside class="sidebar">
             <h1 class="logo">Price Tracker</h1>
-            
+
             <button id="scan-btn" class="btn btn-primary" onclick="openLoadDataModal()">
                 <span class="btn-text">Начать сканирование</span>
             </button>
-            
+
             <div class="search-section">
                 <input type="text" id="search-input" placeholder="Поиск по названию..." oninput="debouncedSearch()">
             </div>
-            
+
             <div class="filter-section">
                 <label>Категория:</label>
                 <select id="category-filter" onchange="filterProducts()">
                     <option value="">Все категории</option>
                 </select>
             </div>
-            
+
             <div class="tasks-section">
                 <div class="tasks-header">
                     <span>Последние задачи</span>
@@ -37,10 +37,10 @@
                 </div>
             </div>
         </aside>
-        
+
         <main class="main-content">
             <div id="products-container" class="products-grid"></div>
-            
+
             <div id="empty-state" class="empty-state" style="display: none;">
                 <div class="empty-icon">📦</div>
                 <h3>Товары не найдены</h3>
@@ -48,17 +48,19 @@
             </div>
         </main>
     </div>
-    
+
+
     <div id="load-data-modal" class="modal" onclick="closeLoadDataModal(event)">
         <div class="modal-content load-data-modal-content" onclick="event.stopPropagation()">
             <button class="modal-close" onclick="closeLoadDataModal()">&times;</button>
-            
+
             <div class="modal-tabs">
                 <button class="tab-btn active" data-tab="html" onclick="switchTab('html')">HTML</button>
-                <button class="tab-btn" data-tab="wb-url" onclick="switchTab('wb-url')">WB-url</button>
+                <button class="tab-btn" data-tab="ozon-url" onclick="switchTab('ozon-url')">OZON-url</button>
             </div>
-            
+
             <div class="tab-content">
+
                 <div id="tab-html" class="tab-panel active">
                     <div id="drop-zone" class="drop-zone">
                         <div class="drop-zone-icon">📄</div>
@@ -69,7 +71,7 @@
                             <span class="btn-text">Выбрать файл</span>
                         </button>
                     </div>
-                    
+
                     <div id="file-info" class="file-info" style="display: none;">
                         <div class="file-name">
                             <span class="file-icon">📄</span>
@@ -77,15 +79,64 @@
                         </div>
                         <button class="file-remove" onclick="removeFile()">&times;</button>
                     </div>
-                    
+
                     <button id="start-scan-btn" class="btn btn-primary scan-btn" onclick="startScan()" disabled>
                         <span class="btn-text">Начать сканирование</span>
+                    </button>
+                </div>
+
+
+                <div id="tab-ozon-url" class="tab-panel">
+                    <div class="url-input-section">
+                        <label for="ozon-url-input" class="url-label">Ссылка на категорию Ozon</label>
+                        <input
+                            type="url"
+                            id="ozon-url-input"
+                            class="url-input"
+                            placeholder="https://www.ozon.ru/category/mebel-15000/"
+                            autocomplete="off"
+                        >
+                        <div class="url-hint">Например: https://www.ozon.ru/category/mebel-15000/</div>
+
+                        <div class="url-inputs-row">
+                            <div class="url-input-group">
+                                <label for="ozon-max-pages" class="url-label">Страниц (1–10)</label>
+                                <input
+                                    type="number"
+                                    id="ozon-max-pages"
+                                    class="url-input"
+                                    min="1"
+                                    max="10"
+                                    value="1"
+                                >
+                            </div>
+                            <div class="url-input-group">
+                                <label for="ozon-max-products" class="url-label">Товаров (1–100)</label>
+                                <input
+                                    type="number"
+                                    id="ozon-max-products"
+                                    class="url-input"
+                                    min="1"
+                                    max="100"
+                                    value="10"
+                                >
+                            </div>
+                        </div>
+                    </div>
+
+                    <button
+                        id="start-ozon-scan-btn"
+                        class="btn btn-primary scan-btn"
+                        onclick="startOzonScan()"
+                        disabled
+                    >
+                        <span class="btn-text">Начать сканирование Ozon</span>
                     </button>
                 </div>
             </div>
         </div>
     </div>
-    
+
     <div id="result-toast" class="toast" style="display: none;">
         <div class="toast-icon"></div>
         <div class="toast-content">
@@ -94,16 +145,16 @@
         </div>
         <button class="toast-close" onclick="hideToast()">&times;</button>
     </div>
-    
+
     <div id="task-detail-modal" class="modal" onclick="closeTaskDetailModal(event)">
         <div class="modal-content task-detail-modal-content" onclick="event.stopPropagation()">
             <button class="modal-close" onclick="closeTaskDetailModal()">&times;</button>
-            
+
             <div class="task-detail-header">
                 <h2 id="task-detail-title"></h2>
                 <div id="task-detail-status" class="task-status"></div>
             </div>
-            
+
             <div class="task-detail-body">
                 <div class="task-detail-stats">
                     <div class="detail-stat">
@@ -119,7 +170,7 @@
                         <span class="detail-stat-label">Новых</span>
                     </div>
                 </div>
-                
+
                 <div id="task-detail-error" class="task-detail-error" style="display: none;">
                     <h3>Ошибка</h3>
                     <p id="task-detail-error-text"></p>
@@ -127,11 +178,11 @@
             </div>
         </div>
     </div>
-    
+
     <div id="product-modal" class="modal" onclick="closeModal(event)">
         <div class="modal-content" onclick="event.stopPropagation()">
             <button class="modal-close" onclick="closeModal()">&times;</button>
-            
+
             <div class="modal-header">
                 <h2 id="modal-product-name"></h2>
                 <div class="modal-meta">
@@ -141,20 +192,20 @@
                 </div>
                 <div class="modal-price" id="modal-price"></div>
             </div>
-            
+
             <div class="modal-body">
                 <div class="chart-container">
                     <h3>График цен</h3>
                     <canvas id="price-chart"></canvas>
                 </div>
-                
+
                 <div id="modal-found-products" class="found-products-section"></div>
-                
+
                 <div id="modal-attributes" class="attributes-section"></div>
             </div>
         </div>
     </div>
-    
+
     <script src="/static/app.js"></script>
 </body>
 </html>

@@ -19,4 +19,6 @@ DB_NAME = os.getenv("DB_NAME", "hakaton_db")
 DB_USER = os.getenv("DB_USER", "hakaton_user")
 DB_PASSWORD = os.getenv("DB_PASSWORD", "hakaton_secure_password_2024")
 
+CHROME_PATH = os.getenv("CHROME_PATH", "chrome")
+
 STATIC_DIR = Path(__file__).parent / "static"

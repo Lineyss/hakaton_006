@@ -4,13 +4,15 @@ import logging
 from typing import Any
 from pathlib import Path
 
-from services.base import ServiceBase
+from services.parser import ParserBase
 from services.exceptions import ParserError, FileNotFoundError
 
 logger = logging.getLogger(__name__)
 
+@ParserBase.register
+class Parser(ParserBase):
+    SOURCE_CODE = "html"
 
-class Parser(ServiceBase):
     COMMON_KEYS = {
         "key", "id", "type", "value", "name", "data", "items", "rows",
         "state", "searchable", "activeImg", "index", "length",

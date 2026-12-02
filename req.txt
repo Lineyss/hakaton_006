@@ -37,7 +37,6 @@ opentelemetry-api==1.45.2
 orjson==3.13.0
 parso==0.8.7
 patchright==1.64.4
-playwright==1.65.2
 prompt_toolkit==3.0.53
 Protego==0.7.0
 psutil==7.2.2

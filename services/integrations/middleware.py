@@ -1,16 +1,14 @@
 import os
 import logging
+import time
 from pathlib import Path
 from rapidfuzz import fuzz
 from decimal import Decimal
-from sqlalchemy import select, delete
+from sqlalchemy import select
 from sqlalchemy.orm import Session
-from curl_cffi import requests
 from ..base import ServiceBase
-from ..parser.mocParser import Parser
-from ..db.dbWorker import PgWorker
 from ..db.models import (
-    Source, FoundProduct, ProductMatch, MasterProduct, Task,
+    Source, MasterProduct,
 )
 from services.db.repositories import (
     MasterProductRepo, FoundProductRepo, TaskRepo, MatchRepo, CategoryRepo,
@@ -18,14 +16,19 @@ from services.db.repositories import (
 
 logger = logging.getLogger(__name__)
 
-
 class IngestionService(ServiceBase):
     MATCH_THRESHOLD = 0.6
 
-    def __init__(self, db_worker: PgWorker, parser: Parser):
+    def __init__(self, db_worker, parsers):
         self.db = db_worker
-        self.parser = parser
+        self.parsers = parsers
         self._source_cache = {}
+
+    def _get_parser(self, source_code: str):
+        parser = self.parsers.get(source_code)
+        if parser is None:
+            raise ValueError(f"Парсер для '{source_code}' не найден")
+        return parser
 
     def _normalize_keys(self, raw: dict) -> dict:
         return {k.lower(): v for k, v in raw.items()}
@@ -138,25 +141,6 @@ class IngestionService(ServiceBase):
             "discount_percent": discount,
         }
 
-    def download_html_from_url(self, url: str) -> Path | None:
-        try:
-            logger.info("Скачиваю HTML с URL: %s", url)
-            response = requests.get(url, timeout=30, headers={"User-Agent": "Mozilla/5.0"})
-            response.raise_for_status()
-            
-            html_path = Path(self.HTML_PATH)
-            html_path.mkdir(parents=True, exist_ok=True)
-            filename = f"wb_scan_{len(os.listdir(html_path)) + 1}.html"
-            file_path = html_path / filename
-            
-            with open(file_path, 'wb') as f:
-                f.write(response.content)
-            
-            logger.info("HTML сохранён: %s", file_path)
-            return file_path
-        except Exception as e:
-            logger.error("Ошибка скачивания HTML: %s", e, exc_info=True)
-            raise
 
     def to_models(self, json_data: list[dict]) -> list[dict]:
         models = []
@@ -345,62 +329,96 @@ class IngestionService(ServiceBase):
 
         return new_masters
 
-    def run(self):
-        html_files = [f for f in os.listdir(self.HTML_PATH) if f.endswith(".html")]
+    def _run_pipeline(self, raw_data, session, task, masters,) -> dict:
+
+        task_repo = TaskRepo(session)
+        all_offers: list[dict] = []
+        matched_count = 0
+        unmatched_list: list[dict] = []
+
+        try:
+            offers = self.to_models(raw_data)
+
+            for offer in offers:
+                all_offers.append(offer)
+                _, is_matched = self._process_offer(
+                    offer, masters, task.id, session
+                )
+                if is_matched:
+                    matched_count += 1
+                else:
+                    unmatched_list.append(offer)
+
+            new_masters = self._create_unmatched_masters(
+                unmatched_list, session, task.id
+            )
+
+            task.total_items = len(all_offers)
+            task_repo.update_stats(
+                task_id=task.id,
+                matched=matched_count,
+                unmatched=len(unmatched_list),
+                new_masters=len(new_masters),
+                status="completed",
+            )
+
+            return {
+                "total_offers": len(all_offers),
+                "matched": matched_count,
+                "unmatched": len(unmatched_list),
+                "new_masters": len(new_masters),
+                "task_id": task.id,
+                "status": "completed",
+            }
+
+        except Exception as e:
+            session.rollback()
+            logger.error("Ошибка при выполнении задачи: %s", e, exc_info=True)
+            task_repo.update_stats(
+                task_id=task.id,
+                matched=matched_count,
+                unmatched=len(unmatched_list),
+                new_masters=0,
+                status="failed",
+                error_message=str(e),
+            )
+            raise
+
+    def run_html(self) -> dict:
+        html_files = [
+            f for f in os.listdir(self.HTML_PATH) if f.endswith(".html")
+        ]
+
+        parser = self._get_parser("html")
+        raw_data: list[dict] = []
+        for filename in html_files:
+            filepath = Path(self.HTML_PATH) / filename
+            raw_data.extend(parser.start(str(filepath)))
+
+        logger.info("HTML: собрано %d «сырых» товаров из %d файлов",
+                    len(raw_data), len(html_files))
+
+        if not raw_data:
+            fallback = self._get_parser("technomarket")
+            for filename in html_files:
+                filepath = Path(self.HTML_PATH) / filename
+                raw_data.extend(fallback.start(str(filepath), 1, 20000))
+            logger.info("Technomarket HTML: собрано %d «сырых» товаров из %d файлов",
+                        len(raw_data), len(html_files))
 
         with self.db.generate_session() as session:
-            task_repo = TaskRepo(session)
-            task = task_repo.create(total_items=len(html_files))
-
+            task = TaskRepo(session).create(total_items=len(raw_data))
             masters = MasterProductRepo(session).all()
+            return self._run_pipeline(raw_data, session, task, masters)
 
-            all_offers = []
-            matched_count = 0
-            unmatched_list = []
 
-            try:
-                for filename in html_files:
-                    filepath = Path(f"{self.HTML_PATH}/{filename}")
-                    raw_data = self.parser.start(filepath)
-                    offers = self.to_models(raw_data)
+    def run_ozon(self, url, max_pages, max_products):
+        parser = self._get_parser("ozon")
+        raw_data = parser.start(url, max_pages=max_pages, max_products=max_products)
 
-                    for offer in offers:
-                        all_offers.append(offer)
-                        master, is_matched = self._process_offer(offer, masters, task.id, session)
-                        if is_matched:
-                            matched_count += 1
-                        else:
-                            unmatched_list.append(offer)
+        logger.info("Ozon: собрано %d «сырых» товаров", len(raw_data))
 
-                new_masters = self._create_unmatched_masters(unmatched_list, session, task.id)
-
-                task.total_items = len(all_offers)
-
-                task_repo.update_stats(
-                    task_id=task.id,
-                    matched=matched_count,
-                    unmatched=len(unmatched_list),
-                    new_masters=len(new_masters),
-                    status="completed",
-                )
-
-                return {
-                    "total_offers": len(all_offers),
-                    "matched": matched_count,
-                    "unmatched": len(unmatched_list),
-                    "new_masters": len(new_masters),
-                    "task_id": task.id,
-                    "status": "completed",
-                }
-            except Exception as e:
-                session.rollback()
-                logger.error("Ошибка при выполнении задачи: %s", e, exc_info=True)
-                task_repo.update_stats(
-                    task_id=task.id,
-                    matched=matched_count,
-                    unmatched=len(unmatched_list),
-                    new_masters=0,
-                    status="failed",
-                    error_message=str(e),
-                )
-                raise
+        with self.db.generate_session() as session:
+            task = TaskRepo(session).create(total_items=len(raw_data))
+            masters = MasterProductRepo(session).all()
+            return self._run_pipeline(raw_data, session, task, masters)

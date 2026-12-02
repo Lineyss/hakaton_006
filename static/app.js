@@ -158,6 +158,13 @@ function switchTab(tabName) {
             urlInput.addEventListener('input', validateWbUrl);
         }
     }
+    
+    if (tabName === 'ozon-url') {
+        const urlInput = document.getElementById('ozon-url-input');
+        if (urlInput) {
+            urlInput.addEventListener('input', validateOzonUrl);
+        }
+    }
 }
 
 function validateWbUrl() {
@@ -169,49 +176,73 @@ function validateWbUrl() {
     scanBtn.disabled = !wbPattern.test(url);
 }
 
-async function startWbScan() {
-    const urlInput = document.getElementById('wb-url-input');
-    const scanBtn = document.getElementById('start-wb-scan-btn');
-    const progress = document.getElementById('wb-scan-progress');
+function validateOzonUrl() {
+    const urlInput = document.getElementById('ozon-url-input');
+    const maxPagesInput = document.getElementById('ozon-max-pages');
+    const maxProductsInput = document.getElementById('ozon-max-products');
+    const scanBtn = document.getElementById('start-ozon-scan-btn');
     const url = urlInput.value.trim();
     
-    const wbPattern = /^https?:\/\/(www\.)?wildberries\.ru\//;
-    if (!url || !wbPattern.test(url)) {
-        showToast(false, 'Неверный URL', 'Введите корректный адрес Wildberries');
+    const ozonPattern = /^https?:\/\/(www\.)?ozon\./;
+    scanBtn.disabled = !ozonPattern.test(url);
+    
+    if (maxPagesInput) {
+        maxPagesInput.addEventListener('input', () => validateOzonUrl());
+    }
+    if (maxProductsInput) {
+        maxProductsInput.addEventListener('input', () => validateOzonUrl());
+    }
+}
+
+async function startOzonScan() {
+    const urlInput = document.getElementById('ozon-url-input');
+    const maxPagesInput = document.getElementById('ozon-max-pages');
+    const maxProductsInput = document.getElementById('ozon-max-products');
+    const scanBtn = document.getElementById('start-ozon-scan-btn');
+    
+    const url = urlInput.value.trim();
+    const maxPages = parseInt(maxPagesInput.value) || 1;
+    const maxProducts = parseInt(maxProductsInput.value) || 10;
+    
+    const ozonPattern = /^https?:\/\/(www\.)?ozon\./;
+    if (!url || !ozonPattern.test(url)) {
+        showToast(false, 'Неверный URL', 'Введите корректный адрес Ozon');
         return;
     }
     
     stopTasksPolling();
+    closeLoadDataModal();
     scanBtn.disabled = true;
     scanBtn.style.display = 'none';
-    progress.style.display = 'flex';
     
     try {
-        const result = await apiCall('/api/scan', {
+        const result = await apiCall('/api/scan/ozon', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ url: url }),
+            body: JSON.stringify({
+                url: url,
+                max_pages: maxPages,
+                max_products: maxProducts,
+            }),
         });
         
         await loadProducts();
         await loadTasks();
         
         const stats = result.stats;
-        showToast(true, 'Сканирование завершено', 
+        showToast(true, 'Сканирование Ozon завершено', 
             `Найдено товаров: ${stats.total_offers}, Сопоставлено: ${stats.matched}, Создано новых: ${stats.new_masters}`);
         
         urlInput.value = '';
         scanBtn.disabled = false;
         scanBtn.style.display = 'flex';
-        progress.style.display = 'none';
         startTasksPolling();
         
     } catch (error) {
-        console.error('Ошибка сканирования WB:', error);
+        console.error('Ошибка сканирования Ozon:', error);
         showToast(false, 'Ошибка сканирования', error.message || 'Неизвестная ошибка');
         scanBtn.disabled = false;
         scanBtn.style.display = 'flex';
-        progress.style.display = 'none';
         startTasksPolling();
     }
 }
@@ -242,12 +273,10 @@ async function startScan() {
     if (!selectedFile) return;
     
     const scanBtn = document.getElementById('start-scan-btn');
-    const progress = document.getElementById('scan-progress');
     const fileInfo = document.getElementById('file-info');
     
     stopTasksPolling();
-    scanBtn.style.display = 'none';
-    progress.style.display = 'flex';
+    closeLoadDataModal();
     
     try {
         const formData = new FormData();
@@ -270,7 +299,6 @@ async function startScan() {
         console.error('Ошибка сканирования:', error);
         showToast(false, 'Ошибка сканирования', error.message || 'Неизвестная ошибка');
         scanBtn.style.display = 'flex';
-        progress.style.display = 'none';
         startTasksPolling();
     }
 }
